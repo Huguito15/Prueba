@@ -2,6 +2,7 @@ import NextAuth from "next-auth";
 import createMiddleware from "next-intl/middleware";
 import { routing } from "@/i18n/routing";
 import { authConfig } from "@/lib/auth.config";
+import { canAccessAdmin } from "@/modules/auth/permissions";
 
 const intlMiddleware = createMiddleware(routing);
 const { auth } = NextAuth(authConfig);
@@ -25,7 +26,7 @@ export default auth((req) => {
     return Response.redirect(loginUrl);
   }
 
-  if (isAdmin && session?.user.role === "CLIENT") {
+  if (isAdmin && session?.user && !canAccessAdmin(session.user.role)) {
     const localeMatch = pathname.match(LOCALE_PREFIX);
     const prefix = localeMatch ? localeMatch[0] : "";
     return Response.redirect(new URL(`${prefix}/portal`, req.url));

@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { z } from "zod";
 import { auth } from "@/lib/auth";
 import { prisma } from "@/lib/db";
+import { canApproveProjectDecision } from "@/modules/auth/permissions";
 
 const schema = z.object({ decision: z.enum(["APPROVED", "REJECTED"]) });
 
@@ -26,7 +27,7 @@ export async function POST(
     return NextResponse.json({ error: "Proyecto no encontrado." }, { status: 404 });
   }
 
-  const isOwner = session.user.role === "CLIENT" && project.clientId === session.user.clientId;
+  const isOwner = canApproveProjectDecision(session.user.role, session.user.clientId, project.clientId);
   if (!isOwner) {
     return NextResponse.json(
       { error: "Solo el cliente propietario del proyecto puede aprobar cambios." },

@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { z } from "zod";
 import { auth } from "@/lib/auth";
 import { prisma } from "@/lib/db";
+import { canViewProject } from "@/modules/auth/permissions";
 
 const schema = z.object({ body: z.string().min(1).max(2000) });
 
@@ -28,9 +29,8 @@ export async function POST(
     return NextResponse.json({ error: "Proyecto no encontrado." }, { status: 404 });
   }
 
-  const isOwner = session.user.role === "CLIENT" && project.clientId === session.user.clientId;
-  const isStaff = session.user.role === "ADMIN" || session.user.role === "MANAGER";
-  if (!isOwner && !isStaff) {
+  const hasAccess = canViewProject(session.user.role, session.user.clientId, project.clientId);
+  if (!hasAccess) {
     return NextResponse.json({ error: "No tienes acceso a este proyecto." }, { status: 403 });
   }
 

@@ -290,7 +290,8 @@ async function seedContent() {
     })),
   });
 
-  for (const [i, p] of portfolioProjects.entries()) {
+  for (let i = 0; i < portfolioProjects.length; i += 1) {
+    const p = portfolioProjects[i];
     await prisma.portfolioProject.create({
       data: {
         slug: p.slug,
@@ -313,7 +314,11 @@ async function seedContent() {
         resultStat: p.resultStat,
         heroImage: p.heroImage,
         images: {
-          create: p.images.map((img, order) => ({ url: img.url, alt: img.alt, order })),
+          create: p.images.map((img: { url: string; alt: string }, order: number) => ({
+            url: img.url,
+            alt: img.alt,
+            order,
+          })),
         },
       },
     });

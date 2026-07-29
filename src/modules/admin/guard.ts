@@ -1,6 +1,7 @@
 import { getLocale } from "next-intl/server";
 import { redirect } from "@/i18n/navigation";
 import { auth } from "@/lib/auth";
+import { canAccessAdmin } from "@/modules/auth/permissions";
 
 /**
  * El middleware ya protege /admin/* frente a usuarios sin sesión o con
@@ -10,7 +11,7 @@ import { auth } from "@/lib/auth";
  */
 export async function requireStaffSession() {
   const session = await auth();
-  if (!session?.user || session.user.role === "CLIENT") {
+  if (!session?.user || !canAccessAdmin(session.user.role)) {
     const locale = await getLocale();
     redirect({ href: "/portal/login", locale });
   }
