@@ -20,8 +20,11 @@ honestamente lo que quedó completo, parcial o solo documentado.
 - **Prisma + SQLite** en desarrollo (`prisma/dev.db`), con
   `provider = "sqlite"` aislado en una única línea del `schema.prisma` para
   facilitar la migración a PostgreSQL (documentado en `DEPLOYMENT.md`).
-- **Auth.js (next-auth v5) con proveedor Credentials + adaptador Prisma**,
-  sesión JWT, contraseñas con `bcryptjs`, control de roles por middleware.
+- **Auth.js (next-auth v5) con proveedor Credentials** (Prisma se consulta
+  directamente en `authorize`, sin adaptador), sesión JWT, contraseñas con
+  `bcryptjs`, control de roles centralizado en
+  `src/modules/auth/permissions.ts` y aplicado en middleware + guards de
+  servidor + rutas de API.
 - **Zod** para validación (schemas compartidos cliente/servidor) +
   **React Hook Form**.
 - **next-intl** para internacionalización (`/`, `/ca`, `/en` con
@@ -32,7 +35,10 @@ honestamente lo que quedó completo, parcial o solo documentado.
 - **Resend** vía adaptador (`src/lib/email`) con modo consola/preview en
   desarrollo si no hay `RESEND_API_KEY`.
 - **Vitest** (unitarias) + **Playwright** (e2e).
-- **ESLint + Prettier**.
+- **ESLint + Prettier** (`npm run lint`, `npm run format`).
+- **SEO técnico**: `sitemap.ts`/`robots.ts` dinámicos, JSON-LD
+  ProfessionalService en el layout raíz, Article y FAQPage schema en
+  journal/FAQ, metadatos únicos por página.
 
 ### Estructura de carpetas (por dominio)
 

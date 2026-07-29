@@ -1,0 +1,7 @@
+node_modules
+.next
+public
+prisma/dev.db
+coverage
+playwright-report
+test-results

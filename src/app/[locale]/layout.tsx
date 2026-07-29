@@ -28,6 +28,9 @@ export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
 }
 
+const SITE_DESCRIPTION =
+  "Estudio de arquitectura, interiorismo y reformas integrales de alta gama en Barcelona, Madrid, Costa Brava, Baleares y Marbella.";
+
 export const metadata: Metadata = {
   metadataBase: new URL(
     process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000"
@@ -36,8 +39,44 @@ export const metadata: Metadata = {
     default: "AUREA Habitat — Arquitectura, interiorismo y reformas integrales",
     template: "%s | AUREA Habitat",
   },
-  description:
-    "Estudio de arquitectura, interiorismo y reformas integrales de alta gama en Barcelona, Madrid, Costa Brava, Baleares y Marbella.",
+  description: SITE_DESCRIPTION,
+  openGraph: {
+    siteName: "AUREA Habitat",
+    type: "website",
+    locale: "es_ES",
+    description: SITE_DESCRIPTION,
+  },
+  twitter: {
+    card: "summary_large_image",
+    description: SITE_DESCRIPTION,
+  },
+};
+
+const organizationJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "ProfessionalService",
+  name: "AUREA Habitat",
+  description: SITE_DESCRIPTION,
+  url: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
+  telephone: "+34931842760",
+  email: "hola@aureahabitat.es",
+  areaServed: ["Barcelona", "Madrid", "Costa Brava", "Maresme", "Sitges", "Ibiza", "Mallorca", "Marbella"],
+  address: [
+    {
+      "@type": "PostalAddress",
+      streetAddress: "Passeig de Gràcia, 88, 3.º 2.ª",
+      addressLocality: "Barcelona",
+      postalCode: "08008",
+      addressCountry: "ES",
+    },
+    {
+      "@type": "PostalAddress",
+      streetAddress: "Calle de Velázquez, 34, 2.º",
+      addressLocality: "Madrid",
+      postalCode: "28001",
+      addressCountry: "ES",
+    },
+  ],
 };
 
 export default async function LocaleLayout({
@@ -57,6 +96,11 @@ export default async function LocaleLayout({
   return (
     <html lang={locale} className={`${serif.variable} ${sans.variable}`}>
       <body>
+        {/* eslint-disable-next-line react/no-danger */}
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd) }}
+        />
         <NextIntlClientProvider messages={messages}>
           <Providers>
             <a

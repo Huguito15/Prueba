@@ -6,7 +6,11 @@ import { Breadcrumbs } from "@/components/marketing/breadcrumbs";
 import { Button } from "@/components/ui/button";
 import { Link } from "@/i18n/navigation";
 import { ViewTracker } from "@/components/marketing/view-tracker";
-import { portfolioProjects, getPortfolioProjectBySlug } from "@/modules/content/data/portfolio";
+import {
+  portfolioProjects,
+  getPortfolioProjectBySlug,
+  type PortfolioProjectData,
+} from "@/modules/content/data/portfolio";
 import { getServiceBySlug } from "@/modules/content/data/services";
 
 export function generateStaticParams() {
@@ -27,7 +31,7 @@ export async function generateMetadata({
   };
 }
 
-const sections: { key: keyof typeof placeholderProject; title: string }[] = [
+const sections: { key: keyof PortfolioProjectData; title: string }[] = [
   { key: "challenge", title: "El reto" },
   { key: "concept", title: "El concepto" },
   { key: "intervention", title: "La intervención" },
@@ -36,9 +40,6 @@ const sections: { key: keyof typeof placeholderProject; title: string }[] = [
   { key: "lighting", title: "Iluminación" },
   { key: "sustainability", title: "Sostenibilidad" },
 ];
-
-// Únicamente para tipar la lista de secciones anterior.
-const placeholderProject = portfolioProjects[0];
 
 export default async function ProjectDetailPage({
   params,

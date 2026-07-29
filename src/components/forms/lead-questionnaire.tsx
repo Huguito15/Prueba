@@ -4,12 +4,7 @@ import { useEffect, useMemo, useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useRouter, Link } from "@/i18n/navigation";
-import { z } from "zod";
-import {
-  leadFormSchema,
-  stepSchemas,
-  type LeadFormValues,
-} from "@/modules/leads/schema";
+import { leadFormSchema, type LeadFormValues } from "@/modules/leads/schema";
 import {
   PROJECT_TYPES,
   PROPERTY_STAGES,
@@ -120,12 +115,9 @@ export function LeadQuestionnaire() {
     return () => window.removeEventListener("beforeunload", handleUnload);
   }, [step]);
 
-  const currentSchema = stepSchemas[step];
-  type CurrentStepKeys = keyof z.infer<typeof currentSchema>;
-
   async function goNext() {
-    const fields = stepFieldNames[step] as (keyof LeadFormValues)[];
-    const valid = await trigger(fields as CurrentStepKeys[] & (keyof LeadFormValues)[]);
+    const fields = stepFieldNames[step];
+    const valid = await trigger(fields);
     if (!valid) return;
     trackEvent("form_step_complete", { form: "lead_questionnaire", step });
     setStep((s) => Math.min(s + 1, TOTAL_STEPS - 1));
