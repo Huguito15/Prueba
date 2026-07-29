@@ -1,0 +1,527 @@
+// AUREA Habitat — modelo de datos
+// SQLite en desarrollo. Para migrar a PostgreSQL solo hay que cambiar
+// `provider` y `url` de este datasource (ver DEPLOYMENT.md). El esquema
+// evita construcciones específicas de Postgres para que la migración sea
+// directa.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+// ---------------------------------------------------------------------------
+// Identidad y acceso
+// ---------------------------------------------------------------------------
+
+// UserRole (String): ADMIN | MANAGER | CLIENT — ver src/lib/enums.ts
+model User {
+  id            String    @id @default(cuid())
+  name          String
+  email         String    @unique
+  passwordHash  String
+  role          String    @default("CLIENT")
+  image         String?
+  emailVerified DateTime?
+  active        Boolean   @default(true)
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+
+  client            Client?
+  managedProjects   Project[]        @relation("ProjectManager")
+  leadAssignments   Lead[]           @relation("LeadAssignee")
+  leadNotes         LeadNote[]
+  auditLogs         AuditLog[]
+  projectMessages   ProjectMessage[]
+  passwordResetTokens PasswordResetToken[]
+
+  @@index([role])
+}
+
+model PasswordResetToken {
+  id        String   @id @default(cuid())
+  token     String   @unique
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  expiresAt DateTime
+  usedAt    DateTime?
+  createdAt DateTime @default(now())
+
+  @@index([userId])
+}
+
+// ---------------------------------------------------------------------------
+// Clientes y proyectos privados (portal)
+// ---------------------------------------------------------------------------
+
+model Client {
+  id        String   @id @default(cuid())
+  userId    String   @unique
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  phone     String?
+  language  String   @default("es")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  projects Project[]
+  invoices Invoice[]
+}
+
+// ProjectStatus (String): PLANNING | IN_PROGRESS | ON_HOLD | COMPLETED
+model Project {
+  id                String        @id @default(cuid())
+  name              String
+  slug              String        @unique
+  clientId          String
+  client            Client        @relation(fields: [clientId], references: [id], onDelete: Cascade)
+  managerId         String?
+  manager           User?         @relation("ProjectManager", fields: [managerId], references: [id])
+  status            String        @default("PLANNING")
+  progressPercent   Int           @default(0)
+  location          String
+  serviceType       String
+  startDate         DateTime?
+  targetEndDate     DateTime?
+  approvedBudget    Float?
+  approvedChanges   Float         @default(0)
+  nextMilestoneNote String?
+  archived          Boolean       @default(false)
+  createdAt         DateTime      @default(now())
+  updatedAt         DateTime      @updatedAt
+
+  phases      ProjectPhase[]
+  milestones  ProjectMilestone[]
+  updates     ProjectUpdate[]
+  documents   ProjectDocument[]
+  images      ProjectImage[]
+  messages    ProjectMessage[]
+  approvals   ProjectApproval[]
+  invoices    Invoice[]
+
+  @@index([clientId])
+  @@index([status])
+}
+
+// PhaseStatus (String): PENDING | IN_PROGRESS | COMPLETED
+model ProjectPhase {
+  id        String      @id @default(cuid())
+  projectId String
+  project   Project     @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  name      String
+  order     Int
+  status    String      @default("PENDING")
+  startDate DateTime?
+  endDate   DateTime?
+
+  @@index([projectId])
+}
+
+model ProjectMilestone {
+  id          String    @id @default(cuid())
+  projectId   String
+  project     Project   @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  title       String
+  dueDate     DateTime?
+  completed   Boolean   @default(false)
+  description String?
+
+  @@index([projectId])
+}
+
+model ProjectUpdate {
+  id        String   @id @default(cuid())
+  projectId String
+  project   Project  @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  title     String
+  body      String
+  createdAt DateTime @default(now())
+
+  @@index([projectId])
+}
+
+model ProjectDocument {
+  id        String   @id @default(cuid())
+  projectId String
+  project   Project  @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  name      String
+  category  String
+  fileUrl   String
+  fileSize  Int
+  mimeType  String
+  createdAt DateTime @default(now())
+
+  @@index([projectId])
+}
+
+model ProjectImage {
+  id        String   @id @default(cuid())
+  projectId String
+  project   Project  @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  url       String
+  caption   String?
+  phase     String?
+  createdAt DateTime @default(now())
+
+  @@index([projectId])
+}
+
+model ProjectMessage {
+  id         String   @id @default(cuid())
+  projectId  String
+  project    Project  @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  authorId   String
+  author     User     @relation(fields: [authorId], references: [id])
+  body       String
+  createdAt  DateTime @default(now())
+  readAt     DateTime?
+
+  @@index([projectId])
+}
+
+// ApprovalStatus (String): PENDING | APPROVED | REJECTED
+model ProjectApproval {
+  id          String         @id @default(cuid())
+  projectId   String
+  project     Project        @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  title       String
+  description String
+  amount      Float?
+  status      String         @default("PENDING")
+  createdAt   DateTime       @default(now())
+  resolvedAt  DateTime?
+
+  @@index([projectId])
+}
+
+// InvoiceStatus (String): PENDING | PAID | OVERDUE
+model Invoice {
+  id          String        @id @default(cuid())
+  number      String        @unique
+  projectId   String
+  project     Project       @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  clientId    String
+  client      Client        @relation(fields: [clientId], references: [id], onDelete: Cascade)
+  concept     String
+  amount      Float
+  status      String        @default("PENDING")
+  issuedAt    DateTime      @default(now())
+  dueAt       DateTime
+  paidAt      DateTime?
+  fileUrl     String?
+
+  @@index([clientId])
+  @@index([projectId])
+}
+
+// ---------------------------------------------------------------------------
+// Captación comercial (leads)
+// ---------------------------------------------------------------------------
+
+// LeadStatus (String): NUEVO | CONTACTADO | CUALIFICADO | REUNION_PROGRAMADA |
+// PROPUESTA_ENVIADA | GANADO | PERDIDO | ARCHIVADO
+model Lead {
+  id                String     @id @default(cuid())
+  reference         String     @unique
+  status            String     @default("NUEVO")
+  projectType       String
+  propertyStage     String
+  country           String
+  province          String
+  city              String
+  postalCode        String
+  address           String?
+  propertyType      String
+  surfaceApprox     Int?
+  currentCondition  String
+  rooms             Int?
+  isProtected       Boolean    @default(false)
+  mainUse           String
+  budgetRange       String
+  timeline          String
+  needsDescription  String
+  firstName         String
+  lastName          String
+  email             String
+  phone             String
+  preferredLanguage String
+  preferredContact  String
+  bestTime          String?
+  source            String
+  newsletterOptIn   Boolean    @default(false)
+  privacyAccepted   Boolean    @default(false)
+  assigneeId        String?
+  assignee          User?      @relation("LeadAssignee", fields: [assigneeId], references: [id])
+  followUpDate      DateTime?
+  createdAt         DateTime   @default(now())
+  updatedAt         DateTime   @updatedAt
+
+  notes      LeadNote[]
+  activities LeadActivity[]
+  files      UploadedFile[]
+
+  @@index([status])
+  @@index([createdAt])
+}
+
+model LeadNote {
+  id        String   @id @default(cuid())
+  leadId    String
+  lead      Lead     @relation(fields: [leadId], references: [id], onDelete: Cascade)
+  authorId  String
+  author    User     @relation(fields: [authorId], references: [id])
+  body      String
+  createdAt DateTime @default(now())
+
+  @@index([leadId])
+}
+
+model LeadActivity {
+  id        String   @id @default(cuid())
+  leadId    String
+  lead      Lead     @relation(fields: [leadId], references: [id], onDelete: Cascade)
+  type      String
+  detail    String
+  createdAt DateTime @default(now())
+
+  @@index([leadId])
+}
+
+// ---------------------------------------------------------------------------
+// Reservas de consulta
+// ---------------------------------------------------------------------------
+
+// AppointmentStatus (String): PENDING_PAYMENT | CONFIRMED | CANCELLED |
+// RESCHEDULED | COMPLETED
+model AvailabilitySlot {
+  id          String   @id @default(cuid())
+  date        DateTime
+  time        String
+  consultType String
+  isBooked    Boolean  @default(false)
+
+  @@unique([date, time, consultType])
+  @@index([date])
+}
+
+model Appointment {
+  id            String            @id @default(cuid())
+  reference     String            @unique
+  consultType   String
+  date          DateTime
+  time          String
+  firstName     String
+  lastName      String
+  email         String
+  phone         String
+  notes         String?
+  status        String            @default("PENDING_PAYMENT")
+  price         Float
+  manageToken   String            @unique
+  createdAt     DateTime          @default(now())
+  updatedAt     DateTime          @updatedAt
+
+  payment Payment?
+
+  @@index([date])
+  @@index([status])
+}
+
+// PaymentStatus (String): DEMO | PAID | FAILED | REFUNDED
+model Payment {
+  id              String        @id @default(cuid())
+  appointmentId   String        @unique
+  appointment     Appointment   @relation(fields: [appointmentId], references: [id], onDelete: Cascade)
+  amount          Float
+  currency        String        @default("EUR")
+  status          String        @default("DEMO")
+  provider        String        @default("demo")
+  providerRef     String?
+  createdAt       DateTime      @default(now())
+}
+
+// ---------------------------------------------------------------------------
+// Contenido público
+// ---------------------------------------------------------------------------
+
+model PortfolioProject {
+  id            String   @id @default(cuid())
+  slug          String   @unique
+  name          String
+  location      String
+  propertyType  String
+  serviceSlug   String
+  surface       Int
+  durationMonths Int
+  order         Int      @default(0)
+  featured      Boolean  @default(false)
+  summary       String
+  challenge     String
+  concept       String
+  intervention  String
+  materials     String
+  layout        String
+  lighting      String
+  sustainability String
+  resultStat    String?
+  heroImage     String
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  images PortfolioImage[]
+
+  @@index([serviceSlug])
+}
+
+model PortfolioImage {
+  id          String           @id @default(cuid())
+  projectId   String
+  project     PortfolioProject @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  url         String
+  alt         String
+  order       Int              @default(0)
+}
+
+model Service {
+  id          String   @id @default(cuid())
+  slug        String   @unique
+  name        String
+  shortDesc   String
+  description String
+  heroImage   String
+  order       Int      @default(0)
+  featureList String
+  fromPrice   String?
+}
+
+model TeamMember {
+  id      String @id @default(cuid())
+  name    String
+  role    String
+  bio     String
+  photo   String
+  order   Int    @default(0)
+}
+
+model Testimonial {
+  id         String  @id @default(cuid())
+  authorName String
+  location   String
+  quote      String
+  projectRef String?
+  rating     Int     @default(5)
+  order      Int     @default(0)
+}
+
+// ArticleStatus (String): DRAFT | PUBLISHED
+model ArticleCategory {
+  id   String @id @default(cuid())
+  slug String @unique
+  name String
+
+  articles Article[]
+}
+
+model Article {
+  id            String        @id @default(cuid())
+  slug          String        @unique
+  title         String
+  excerpt       String
+  content       String
+  author        String
+  categoryId    String?
+  category      ArticleCategory? @relation(fields: [categoryId], references: [id])
+  coverImage    String
+  readingTime   Int
+  status        String        @default("PUBLISHED")
+  publishedAt   DateTime      @default(now())
+  metaTitle     String?
+  metaDescription String?
+
+  @@index([status])
+}
+
+model FAQ {
+  id       String @id @default(cuid())
+  question String
+  answer   String
+  category String
+  order    Int    @default(0)
+}
+
+// ---------------------------------------------------------------------------
+// Formularios, archivos y sistema
+// ---------------------------------------------------------------------------
+
+model NewsletterSubscriber {
+  id        String   @id @default(cuid())
+  email     String   @unique
+  language  String   @default("es")
+  createdAt DateTime @default(now())
+}
+
+model ContactSubmission {
+  id        String   @id @default(cuid())
+  name      String
+  email     String
+  phone     String?
+  subject   String
+  message   String
+  createdAt DateTime @default(now())
+  handled   Boolean  @default(false)
+}
+
+model Estimate {
+  id              String   @id @default(cuid())
+  reference       String   @unique
+  city            String
+  propertyType    String
+  surface         Int
+  currentCondition String
+  finishQuality   String
+  interventionLevel String
+  servicesJson    String
+  furnitureIncluded Boolean
+  complexity      String
+  urgency         String
+  energyEfficiency Boolean
+  resultJson      String
+  email           String?
+  savedByUser     Boolean  @default(false)
+  createdAt       DateTime @default(now())
+}
+
+model UploadedFile {
+  id           String   @id @default(cuid())
+  leadId       String?
+  lead         Lead?    @relation(fields: [leadId], references: [id], onDelete: Cascade)
+  originalName String
+  storedName   String
+  url          String
+  mimeType     String
+  size         Int
+  createdAt    DateTime @default(now())
+
+  @@index([leadId])
+}
+
+model AuditLog {
+  id        String   @id @default(cuid())
+  actorId   String?
+  actor     User?    @relation(fields: [actorId], references: [id])
+  action    String
+  entity    String
+  entityId  String?
+  detail    String?
+  createdAt DateTime @default(now())
+
+  @@index([entity])
+  @@index([createdAt])
+}
+
+model SiteSetting {
+  key   String @id
+  value String
+}
