@@ -8,4 +8,9 @@ export const routing = defineRouting({
   locales,
   defaultLocale,
   localePrefix: "as-needed",
+  // El castellano es el idioma principal del sitio (sección 9 del encargo):
+  // "/" debe mostrar siempre castellano por defecto, sin negociar el idioma
+  // a partir de la cabecera Accept-Language del navegador. El cambio de
+  // idioma es siempre una acción explícita del usuario.
+  localeDetection: false,
 });

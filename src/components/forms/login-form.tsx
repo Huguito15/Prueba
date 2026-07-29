@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { signIn } from "next-auth/react";
+import { signIn, getSession } from "next-auth/react";
 import { useRouter } from "@/i18n/navigation";
 import { Field, inputClasses } from "@/components/forms/field";
 import { Button } from "@/components/ui/button";
@@ -22,12 +22,21 @@ export function LoginForm({ callbackUrl }: { callbackUrl?: string }) {
       password,
       redirect: false,
     });
-    setLoading(false);
     if (result?.error) {
+      setLoading(false);
       setError("Correo o contraseña incorrectos.");
       return;
     }
-    router.push(callbackUrl ?? "/portal");
+
+    // Sin destino explícito, cada rol aterriza en su propio espacio:
+    // el equipo interno en el panel de administración, los clientes en
+    // su portal.
+    if (!callbackUrl) {
+      const session = await getSession();
+      callbackUrl = session?.user.role === "CLIENT" ? "/portal" : "/admin";
+    }
+    setLoading(false);
+    router.push(callbackUrl);
     router.refresh();
   }
 

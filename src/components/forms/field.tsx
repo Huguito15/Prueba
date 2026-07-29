@@ -24,7 +24,7 @@ export function Field({
       <label htmlFor={htmlFor} className="text-sm font-medium text-charcoal">
         {label}
         {required ? <span aria-hidden className="text-terracotta-deep"> *</span> : null}
-        {!required ? (
+        {!required && !hint ? (
           <span className="ml-1 text-xs font-normal text-text-muted">(opcional)</span>
         ) : null}
       </label>

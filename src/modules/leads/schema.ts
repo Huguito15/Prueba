@@ -17,6 +17,32 @@ function values<T extends { value: string }>(arr: readonly T[]) {
   return arr.map((v) => v.value) as [string, ...string[]];
 }
 
+/**
+ * Un <input type="number"> vacío llega como "" a través de React Hook
+ * Form, no como undefined. z.coerce.number() convertiría "" en 0 antes
+ * de que .optional() pudiera actuar, rechazando un campo opcional
+ * simplemente por dejarlo en blanco. Este helper normaliza "" a
+ * undefined antes de coaccionar a número.
+ */
+function optionalNumber(schema: z.ZodNumber) {
+  return z.preprocess(
+    (val) => (val === "" || val === null || val === undefined ? undefined : val),
+    schema.optional()
+  );
+}
+
+/**
+ * Un <select> opcional sin selección envía "" (la opción vacía por
+ * defecto), no undefined. z.enum(...).optional() solo acepta undefined
+ * o uno de los valores del enum, así que "" lo rechazaría por error.
+ */
+function optionalEnum<T extends [string, ...string[]]>(enumValues: T) {
+  return z.preprocess(
+    (val) => (val === "" || val === null || val === undefined ? undefined : val),
+    z.enum(enumValues).optional()
+  );
+}
+
 export const step1Schema = z.object({
   projectType: z.enum(values(PROJECT_TYPES)),
 });
@@ -35,9 +61,9 @@ export const step3Schema = z.object({
 
 export const step4Schema = z.object({
   propertyType: z.enum(values(PROPERTY_TYPES_LEAD)),
-  surfaceApprox: z.coerce.number().min(10).max(5000).optional(),
+  surfaceApprox: optionalNumber(z.coerce.number().min(10).max(5000)),
   currentCondition: z.enum(values(CURRENT_CONDITIONS_LEAD)),
-  rooms: z.coerce.number().min(0).max(50).optional(),
+  rooms: optionalNumber(z.coerce.number().min(0).max(50)),
   isProtected: z.boolean().default(false),
   mainUse: z.enum(values(MAIN_USES)),
 });
@@ -68,7 +94,7 @@ export const step9Schema = z.object({
   phone: z.string().min(6, "Indica un teléfono de contacto"),
   preferredLanguage: z.enum(values(PREFERRED_LANGUAGES)),
   preferredContact: z.enum(values(PREFERRED_CONTACTS)),
-  bestTime: z.enum(values(BEST_TIMES)).optional(),
+  bestTime: optionalEnum(values(BEST_TIMES)),
   source: z.enum(values(REFERRAL_SOURCES)),
 });
 
