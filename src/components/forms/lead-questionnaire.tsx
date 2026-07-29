@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { useRouter } from "@/i18n/navigation";
+import { useRouter, Link } from "@/i18n/navigation";
 import { z } from "zod";
 import {
   leadFormSchema,
@@ -411,9 +411,9 @@ export function LeadQuestionnaire() {
               <input type="checkbox" className="mt-1 h-4 w-4" {...register("privacyAccepted")} />
               <span>
                 He leído y acepto la{" "}
-                <a href="/privacidad" className="underline" target="_blank" rel="noreferrer">
+                <Link href="/privacidad" className="underline" target="_blank" rel="noreferrer">
                   política de privacidad
-                </a>{" "}
+                </Link>{" "}
                 y doy mi consentimiento para ser contactado sobre mi solicitud.
               </span>
             </label>
