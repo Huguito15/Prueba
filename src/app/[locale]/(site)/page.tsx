@@ -1,5 +1,6 @@
 import Image from "next/image";
 import type { Metadata } from "next";
+import { getTranslations } from "next-intl/server";
 import { Container } from "@/components/ui/container";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { Button } from "@/components/ui/button";
@@ -13,13 +14,17 @@ import { articles } from "@/modules/content/data/articles";
 import { testimonials } from "@/modules/content/data/testimonials";
 import { processSteps, business } from "@/lib/business";
 
-export const metadata: Metadata = {
-  title: "AUREA Habitat — Arquitectura, interiorismo y reformas integrales",
-  description:
-    "Estudio de arquitectura, interiorismo y reformas integrales de alta gama en Barcelona, Madrid, Costa Brava, Baleares y Marbella. Un único equipo, de la idea a la entrega de llaves.",
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getTranslations("home");
+  return {
+    title: "AUREA Habitat — " + t("heroTitle"),
+    description: t("heroText"),
+  };
+}
 
-export default function HomePage() {
+export default async function HomePage() {
+  const t = await getTranslations("home");
+  const tCta = await getTranslations("cta");
   const featured = getFeaturedPortfolioProjects();
   const caseStudy = getPortfolioProjectBySlug("casa-llum")!;
   const recentArticles = articles.slice(0, 3);
@@ -39,19 +44,15 @@ export default function HomePage() {
         <Container className="relative z-10 pb-20 pt-40">
           <div className="max-w-2xl animate-fade-up">
             <p className="text-xs font-medium uppercase tracking-[0.25em] text-stone">
-              Arquitectura · Interiorismo · Reformas integrales
+              {t("heroEyebrow")}
             </p>
-            <h1 className="mt-6 text-5xl leading-[1.05] sm:text-6xl">
-              Espacios pensados para vivir mejor.
-            </h1>
+            <h1 className="mt-6 text-5xl leading-[1.05] sm:text-6xl">{t("heroTitle")}</h1>
             <p className="mt-6 max-w-lg text-base leading-relaxed text-warm-white/85">
-              Arquitectura, interiorismo y reformas integrales para viviendas con
-              identidad. Diseñamos y gestionamos cada detalle desde la primera idea
-              hasta la entrega de llaves.
+              {t("heroText")}
             </p>
             <div className="mt-10 flex flex-wrap gap-4">
               <Button href="/cuestionario" variant="terracotta" size="lg">
-                Cuéntanos tu proyecto
+                {tCta("tellUsProject")}
               </Button>
               <Button
                 href="/proyectos"
@@ -59,7 +60,7 @@ export default function HomePage() {
                 size="lg"
                 className="border-warm-white text-warm-white hover:bg-warm-white hover:text-charcoal"
               >
-                Explorar proyectos
+                {tCta("exploreProjects")}
               </Button>
             </div>
           </div>
@@ -70,9 +71,9 @@ export default function HomePage() {
       <section className="py-20 sm:py-28">
         <Container>
           <SectionHeading
-            eyebrow="El estudio"
-            title="Arquitectura, interiorismo y ejecución bajo un único equipo"
-            description="AUREA Habitat combina el diseño arquitectónico, el interiorismo y la gestión de obra en un mismo equipo, para que no tengas que coordinar tú mismo a distintos profesionales ni asumir el riesgo de que el resultado final no se parezca al proyecto acordado."
+            eyebrow={t("introEyebrow")}
+            title={t("introTitle")}
+            description={t("introText")}
             align="center"
             className="mx-auto"
           />
@@ -83,9 +84,9 @@ export default function HomePage() {
       <section className="bg-ivory py-20 sm:py-28">
         <Container>
           <div className="flex flex-wrap items-end justify-between gap-6">
-            <SectionHeading eyebrow="Portfolio" title="Proyectos recientes" />
+            <SectionHeading eyebrow={t("portfolioEyebrow")} title={t("portfolioTitle")} />
             <Button href="/proyectos" variant="link">
-              Ver todos los proyectos →
+              {tCta("seeAllProjects")} →
             </Button>
           </div>
           <div className="mt-12 grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-4">
@@ -99,7 +100,7 @@ export default function HomePage() {
       {/* Servicios */}
       <section className="py-20 sm:py-28">
         <Container>
-          <SectionHeading eyebrow="Servicios" title="Cómo trabajamos contigo" align="center" className="mx-auto" />
+          <SectionHeading eyebrow={t("servicesEyebrow")} title={t("servicesTitle")} align="center" className="mx-auto" />
           <div className="mt-12 grid grid-cols-1 gap-px overflow-hidden bg-border sm:grid-cols-2 lg:grid-cols-3">
             {services.map((service) => (
               <Link
@@ -114,7 +115,7 @@ export default function HomePage() {
                   </p>
                 </div>
                 <span className="mt-6 text-sm font-medium text-terracotta-deep">
-                  Descubrir más →
+                  {t("discoverMore")}
                 </span>
               </Link>
             ))}
@@ -126,23 +127,17 @@ export default function HomePage() {
       <section className="bg-charcoal py-20 text-warm-white sm:py-28">
         <Container className="text-center">
           <p className="text-xs font-medium uppercase tracking-[0.25em] text-stone">
-            Nuestra promesa
+            {t("promiseEyebrow")}
           </p>
-          <h2 className="mx-auto mt-6 max-w-2xl text-4xl">
-            Un único equipo. Un proceso claro. Un resultado coherente.
-          </h2>
-          <p className="mx-auto mt-6 max-w-xl text-warm-white/80">
-            Diseñamos y ejecutamos espacios que mejoran la forma de vivir,
-            ocupándonos de cada decisión desde la primera idea hasta la entrega de
-            llaves.
-          </p>
+          <h2 className="mx-auto mt-6 max-w-2xl text-4xl">{t("promiseTitle")}</h2>
+          <p className="mx-auto mt-6 max-w-xl text-warm-white/80">{t("promiseText")}</p>
         </Container>
       </section>
 
       {/* Proceso resumido */}
       <section className="py-20 sm:py-28">
         <Container>
-          <SectionHeading eyebrow="Proceso" title="De la primera conversación a la entrega de llaves" align="center" className="mx-auto" />
+          <SectionHeading eyebrow={t("processEyebrow")} title={t("processTitle")} align="center" className="mx-auto" />
           <ol className="mt-14 grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-6">
             {processSteps.map((step, i) => (
               <li key={step.key} className="border-t border-charcoal pt-4">
@@ -154,7 +149,7 @@ export default function HomePage() {
           </ol>
           <div className="mt-12 text-center">
             <Button href="/proceso" variant="secondary">
-              Ver el proceso completo
+              {t("seeFullProcess")}
             </Button>
           </div>
         </Container>
@@ -174,26 +169,26 @@ export default function HomePage() {
           </div>
           <div>
             <p className="text-xs font-medium uppercase tracking-[0.2em] text-terracotta-deep">
-              Caso destacado · {caseStudy.location}
+              {t("caseStudyEyebrow")} · {caseStudy.location}
             </p>
             <h2 className="mt-4 text-3xl">{caseStudy.name}</h2>
             <p className="mt-4 text-text-muted">{caseStudy.summary}</p>
             <dl className="mt-6 grid grid-cols-3 gap-4 border-t border-border pt-6 text-sm">
               <div>
-                <dt className="text-text-muted">Superficie</dt>
+                <dt className="text-text-muted">{t("caseStudySurface")}</dt>
                 <dd className="mt-1 font-medium">{caseStudy.surface} m²</dd>
               </div>
               <div>
-                <dt className="text-text-muted">Duración</dt>
-                <dd className="mt-1 font-medium">{caseStudy.durationMonths} meses</dd>
+                <dt className="text-text-muted">{t("caseStudyDuration")}</dt>
+                <dd className="mt-1 font-medium">{caseStudy.durationMonths}</dd>
               </div>
               <div>
-                <dt className="text-text-muted">Resultado</dt>
+                <dt className="text-text-muted">{t("caseStudyResult")}</dt>
                 <dd className="mt-1 font-medium">{caseStudy.resultStat}</dd>
               </div>
             </dl>
             <Button href={`/proyectos/${caseStudy.slug}`} className="mt-8">
-              Ver proyecto completo
+              {t("viewFullProject")}
             </Button>
           </div>
         </Container>
@@ -202,10 +197,10 @@ export default function HomePage() {
       {/* Testimonios */}
       <section className="py-20 sm:py-28">
         <Container>
-          <SectionHeading eyebrow="Testimonios" title="Lo que cuentan quienes ya han reformado con nosotros" align="center" className="mx-auto" />
+          <SectionHeading eyebrow={t("testimonialsEyebrow")} title={t("testimonialsTitle")} align="center" className="mx-auto" />
           <div className="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {testimonials.slice(0, 3).map((t) => (
-              <TestimonialCard key={t.authorName} testimonial={t} />
+            {testimonials.slice(0, 3).map((tItem) => (
+              <TestimonialCard key={tItem.authorName} testimonial={tItem} />
             ))}
           </div>
         </Container>
@@ -215,10 +210,10 @@ export default function HomePage() {
       <section className="bg-olive py-16 text-warm-white">
         <Container className="text-center">
           <p className="text-xs font-medium uppercase tracking-[0.2em] text-warm-white/70">
-            Dónde trabajamos
+            {t("whereWeWork")}
           </p>
           <p className="mx-auto mt-4 max-w-2xl text-lg">
-            {business.workZones.join(" · ")} y proyectos internacionales seleccionados.
+            {business.workZones.join(" · ")}
           </p>
         </Container>
       </section>
@@ -227,9 +222,9 @@ export default function HomePage() {
       <section className="py-20 sm:py-28">
         <Container>
           <div className="flex flex-wrap items-end justify-between gap-6">
-            <SectionHeading eyebrow="Journal" title="Ideas recientes sobre diseño y reforma" />
+            <SectionHeading eyebrow={t("journalEyebrow")} title={t("journalTitle")} />
             <Button href="/journal" variant="link">
-              Ver todos los artículos →
+              {tCta("seeAllArticles")} →
             </Button>
           </div>
           <div className="mt-12 grid grid-cols-1 gap-10 sm:grid-cols-3">
@@ -243,14 +238,11 @@ export default function HomePage() {
       {/* Conversión final */}
       <section className="bg-charcoal py-24 text-warm-white">
         <Container className="max-w-2xl text-center">
-          <h2 className="text-4xl">¿Empezamos a hablar de tu proyecto?</h2>
-          <p className="mt-4 text-warm-white/80">
-            No necesitas tener todas las decisiones tomadas. Cuéntanos lo esencial y
-            preparamos la primera conversación con la información adecuada.
-          </p>
+          <h2 className="text-4xl">{t("finalCtaTitle")}</h2>
+          <p className="mt-4 text-warm-white/80">{t("finalCtaText")}</p>
           <div className="mt-8 flex flex-wrap justify-center gap-4">
             <Button href="/cuestionario" variant="terracotta" size="lg">
-              Cuéntanos tu proyecto
+              {tCta("tellUsProject")}
             </Button>
             <Button
               href="/consulta"
@@ -258,7 +250,7 @@ export default function HomePage() {
               size="lg"
               className="border-warm-white text-warm-white hover:bg-warm-white hover:text-charcoal"
             >
-              Reservar una consulta
+              {tCta("bookConsultation")}
             </Button>
           </div>
         </Container>

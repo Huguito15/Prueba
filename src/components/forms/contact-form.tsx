@@ -1,11 +1,14 @@
 "use client";
 
 import { useState } from "react";
+import { useTranslations } from "next-intl";
 import { Field, inputClasses } from "@/components/forms/field";
 import { Button } from "@/components/ui/button";
 import { CheckCircle2 } from "lucide-react";
 
 export function ContactForm() {
+  const t = useTranslations("contact");
+  const tCommon = useTranslations("common");
   const [values, setValues] = useState({
     name: "",
     email: "",
@@ -44,10 +47,8 @@ export function ContactForm() {
     return (
       <div className="rounded-sm border border-border bg-ivory p-8 text-center" role="status">
         <CheckCircle2 aria-hidden className="mx-auto h-8 w-8 text-terracotta-deep" />
-        <p className="mt-4 font-medium">Hemos recibido tu mensaje.</p>
-        <p className="mt-2 text-sm text-text-muted">
-          Te responderemos en un plazo máximo de dos días laborables.
-        </p>
+        <p className="mt-4 font-medium">{t("successTitle")}</p>
+        <p className="mt-2 text-sm text-text-muted">{tCommon("twoBusinessDays")}</p>
       </div>
     );
   }
@@ -55,7 +56,7 @@ export function ContactForm() {
   return (
     <form onSubmit={handleSubmit} className="flex flex-col gap-4" noValidate>
       <div className="grid grid-cols-2 gap-4">
-        <Field label="Nombre" htmlFor="c-name" required>
+        <Field label={t("nameLabel")} htmlFor="c-name" required>
           <input
             id="c-name"
             required
@@ -64,7 +65,7 @@ export function ContactForm() {
             onChange={(e) => setValues((v) => ({ ...v, name: e.target.value }))}
           />
         </Field>
-        <Field label="Correo electrónico" htmlFor="c-email" required>
+        <Field label={t("emailLabel")} htmlFor="c-email" required>
           <input
             id="c-email"
             type="email"
@@ -76,7 +77,7 @@ export function ContactForm() {
         </Field>
       </div>
       <div className="grid grid-cols-2 gap-4">
-        <Field label="Teléfono" htmlFor="c-phone" hint="Opcional">
+        <Field label={t("phoneLabel")} htmlFor="c-phone" hint="Opcional">
           <input
             id="c-phone"
             className={inputClasses}
@@ -84,7 +85,7 @@ export function ContactForm() {
             onChange={(e) => setValues((v) => ({ ...v, phone: e.target.value }))}
           />
         </Field>
-        <Field label="Asunto" htmlFor="c-subject" required>
+        <Field label={t("subjectLabel")} htmlFor="c-subject" required>
           <input
             id="c-subject"
             required
@@ -94,7 +95,7 @@ export function ContactForm() {
           />
         </Field>
       </div>
-      <Field label="Mensaje" htmlFor="c-message" required>
+      <Field label={t("messageLabel")} htmlFor="c-message" required>
         <textarea
           id="c-message"
           required
@@ -119,7 +120,7 @@ export function ContactForm() {
         </p>
       ) : null}
       <Button type="submit" variant="terracotta" disabled={status === "loading"} className="self-start">
-        {status === "loading" ? "Enviando…" : "Enviar mensaje"}
+        {status === "loading" ? t("sending") : t("sendMessage")}
       </Button>
     </form>
   );
