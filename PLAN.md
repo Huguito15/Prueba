@@ -17,9 +17,9 @@ honestamente lo que quedó completo, parcial o solo documentado.
 - **Tailwind CSS** con tokens de marca (`tailwind.config.ts`) + `shadcn/ui`
   style (componentes propios sobre Radix donde aporta accesibilidad: dialog,
   accordion, tabs, toast).
-- **Prisma + SQLite** en desarrollo (`prisma/dev.db`), con
-  `provider = "sqlite"` aislado en una única línea del `schema.prisma` para
-  facilitar la migración a PostgreSQL (documentado en `DEPLOYMENT.md`).
+- **Prisma + PostgreSQL**, mismo motor en desarrollo y producción (ver
+  `DEPLOYMENT.md` para proveedores gratuitos: Neon, Vercel Postgres,
+  Supabase, o una instancia local/Docker).
 - **Auth.js (next-auth v5) con proveedor Credentials** (Prisma se consulta
   directamente en `authorize`, sin adaptador), sesión JWT, contraseñas con
   `bcryptjs`, control de roles centralizado en
@@ -118,9 +118,11 @@ middleware + comprobación de rol en servidor.
 
 ## 6. Riesgos y decisiones
 
-- **SQLite en desarrollo**: no soporta algunos tipos avanzados de Postgres;
-  el esquema evita `enum` nativo de Postgres (usa `String` + validación Zod)
-  para que la migración sea directa.
+- **PostgreSQL en desarrollo y producción**: el esquema evita `enum`
+  nativo de Postgres (usa `String` + validación Zod en
+  `src/lib/enums.ts`) para mantener el modelo simple de ajustar; requiere
+  una instancia de Postgres accesible incluso en desarrollo (local, Docker
+  o un proveedor gratuito en la nube — ver README).
 - **Auth.js v5 (beta)**: API estable para Credentials + middleware; se fija
   versión en `package.json`.
 - **Doble reserva**: se evita con restricción única
@@ -141,7 +143,7 @@ middleware + comprobación de rol en servidor.
 - Login funciona para los 3 roles demo; un cliente no ve proyectos de otro
   cliente; el panel admin está bloqueado para el rol cliente.
 - Cuestionario, estimador y reserva completan su flujo end-to-end guardando
-  datos reales en SQLite.
+  datos reales en PostgreSQL.
 - Portfolio con 8 proyectos y páginas de detalle; journal con 10 artículos.
 - Páginas legales, cookies con banner funcional y persistencia de
   preferencias.

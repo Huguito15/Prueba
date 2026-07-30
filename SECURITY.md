@@ -134,7 +134,8 @@ si se requiere retención a largo plazo o cumplimiento normativo.
 ## 11. Resumen — checklist antes de producción
 
 - [ ] Sustituir todas las contraseñas y secretos de demostración.
-- [ ] Migrar SQLite a PostgreSQL (ver `DEPLOYMENT.md`).
+- [ ] Crear la base de datos PostgreSQL de producción y ejecutar
+      `npx prisma migrate deploy` contra ella (ver `DEPLOYMENT.md`).
 - [ ] Migrar almacenamiento de archivos a un servicio de objetos.
 - [ ] Sustituir el rate limiting en memoria por uno distribuido si hay
       más de una instancia.

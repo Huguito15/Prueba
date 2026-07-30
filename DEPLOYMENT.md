@@ -14,36 +14,32 @@ reales.
 - Variables de entorno gestionadas de forma segura (nunca en el
   repositorio).
 
-## 2. Migrar de SQLite a PostgreSQL
+## 2. Base de datos PostgreSQL
 
-El proyecto usa SQLite en desarrollo por simplicidad (cero configuración
-local). Para producción:
+El esquema (`prisma/schema.prisma`) ya usa `provider = "postgresql"` —
+desarrollo y producción comparten el mismo motor, así que no hay ninguna
+migración de proveedor pendiente. Solo necesitas una instancia real:
 
-1. Cambia el datasource en `prisma/schema.prisma`:
-
-   ```prisma
-   datasource db {
-     provider = "postgresql"
-     url      = env("DATABASE_URL")
-   }
-   ```
-
-2. Actualiza `DATABASE_URL` en el entorno de producción con la cadena de
-   conexión de PostgreSQL (por ejemplo, de Neon, Supabase, RDS o Railway).
-3. Genera una migración limpia para Postgres y aplícala:
+1. Crea una base de datos PostgreSQL. Opciones gratuitas habituales:
+   [Neon](https://neon.tech), [Vercel Postgres](https://vercel.com/storage/postgres)
+   o [Supabase](https://supabase.com). Copia la cadena de conexión que te
+   proporcionen (formato `postgresql://usuario:contraseña@host:puerto/base`).
+2. Define esa cadena como `DATABASE_URL` en las variables de entorno del
+   proveedor de despliegue (nunca en el repositorio).
+3. Aplica las migraciones ya versionadas del repositorio contra esa base
+   de datos (esto NO regenera migraciones, solo las ejecuta):
 
    ```bash
-   npx prisma migrate dev --name init_postgres
    npx prisma migrate deploy
    ```
 
-4. Vuelve a ejecutar `npm run db:seed` si quieres partir con datos de
-   demostración también en el nuevo entorno (recomendable solo en
-   staging, no en producción real con clientes reales).
+4. Si quieres partir con datos de demostración también en ese entorno
+   (recomendable solo en staging, nunca en producción con clientes
+   reales), ejecuta `npm run db:seed` apuntando a esa misma `DATABASE_URL`.
 
-El esquema evita deliberadamente construcciones específicas de Postgres
-(los "enum" se modelan como `String`, ver `src/lib/enums.ts`), por lo que
-este cambio de datasource no debería requerir tocar el resto del código.
+El esquema evita deliberadamente los `enum` nativos de Postgres (se
+modelan como `String`, ver `src/lib/enums.ts`), por simplicidad de
+mantenimiento.
 
 ## 3. Variables de entorno en producción
 
@@ -84,18 +80,66 @@ Antes de producción:
 3. Si los documentos son sensibles, usa URLs firmadas con expiración en
    lugar de URLs públicas permanentes.
 
-## 5. Despliegue en Vercel (o plataforma equivalente)
+## 5. Despliegue paso a paso en Vercel
 
-1. Conecta el repositorio.
-2. Configura las variables de entorno del punto 3 en el panel de la
-   plataforma.
-3. Comando de build: `npm run build` (por defecto).
-4. Ejecuta las migraciones contra la base de datos de producción como
-   paso de despliegue (`npx prisma migrate deploy`), no `migrate dev`.
-5. Si despliegas en una plataforma serverless, recuerda que el rate
-   limiting en memoria (`src/lib/rate-limit.ts`) no se comparte entre
-   invocaciones frías — sustitúyelo por un almacén distribuido si el
-   tráfico lo justifica (ver `SECURITY.md`).
+1. **Crea la base de datos primero.** En [Neon](https://neon.tech) (o
+   Vercel Postgres/Supabase): crea un proyecto nuevo y copia la cadena de
+   conexión (`postgresql://...`).
+2. **Importa el repositorio en Vercel** (New Project → selecciona este
+   repositorio de GitHub). Framework detectado: Next.js.
+3. **Configura las variables de entorno** en *Project Settings →
+   Environment Variables* antes del primer deploy (o el build fallará al
+   no encontrar `DATABASE_URL`/`AUTH_SECRET`):
+   - `DATABASE_URL` — la cadena de conexión del paso 1.
+   - `AUTH_SECRET` — genera uno nuevo, distinto al de desarrollo:
+     `openssl rand -base64 32`.
+   - `NEXTAUTH_URL` y `NEXT_PUBLIC_SITE_URL` — la URL que Vercel te asigna
+     (o tu dominio propio), por ejemplo `https://tu-proyecto.vercel.app`.
+     Si no conoces la URL antes del primer deploy, despliega una vez,
+     copia la URL asignada, añade estas dos variables y vuelve a desplegar.
+   - El resto (`STRIPE_*`, `RESEND_API_KEY`, `NEXT_PUBLIC_GA4_MEASUREMENT_ID`)
+     son opcionales; sin ellas el sitio funciona en modo demo.
+4. **Build command**: deja el que detecta Vercel automáticamente
+   (`npm run build`, o `next build`). El paso `postinstall` del
+   `package.json` ejecuta `prisma generate` automáticamente tras el
+   `npm install` de Vercel — no necesitas configurar nada adicional para
+   esto.
+5. **Aplica las migraciones contra la base de datos de producción** antes
+   o justo después del primer deploy (Vercel no lo hace por ti):
+
+   ```bash
+   DATABASE_URL="<la misma cadena configurada en Vercel>" npx prisma migrate deploy
+   ```
+
+   Ejecútalo desde tu máquina local (con el `.env` apuntando temporalmente
+   a esa `DATABASE_URL`) o desde cualquier entorno con acceso a la base de
+   datos. Sin este paso, el build de Next.js puede completarse pero las
+   páginas que consultan la base de datos fallarán en tiempo de ejecución
+   porque las tablas no existirán todavía.
+6. (Opcional) Ejecuta `npm run db:seed` contra esa misma `DATABASE_URL`
+   si quieres desplegar con los datos de demostración cargados.
+7. Redespliega (o espera al deploy automático) y comprueba `/`, `/portal/login`
+   y `/admin` en la URL de producción.
+
+**Causas más frecuentes de que el despliegue "no funcione" en Vercel:**
+- Falta `DATABASE_URL` (o apunta a SQLite / a una base de datos local
+  inaccesible desde internet) → el build o las páginas dinámicas fallan.
+- No se ha ejecutado `prisma migrate deploy` contra la base de datos de
+  producción → la app arranca pero cualquier consulta a la base de datos
+  devuelve error de tabla inexistente.
+- Falta `AUTH_SECRET` → el login falla o Auth.js lanza error en producción.
+- `NEXTAUTH_URL`/`NEXT_PUBLIC_SITE_URL` no coinciden con la URL real →
+  redirecciones de login rotas.
+
+Si el despliegue sigue sin funcionar tras revisar estos puntos, copia el
+mensaje de error exacto del log de build o de la página (Vercel →
+pestaña *Deployments* → el deploy fallido → *Build Logs* o *Runtime Logs*)
+para poder diagnosticarlo con precisión.
+
+Si desplegas en una plataforma serverless, recuerda además que el rate
+limiting en memoria (`src/lib/rate-limit.ts`) no se comparte entre
+invocaciones frías — sustitúyelo por un almacén distribuido si el
+tráfico lo justifica (ver `SECURITY.md`).
 
 ## 6. Webhooks de Stripe (si se activa el pago real)
 
@@ -110,7 +154,8 @@ modo demo, la cita se confirma al instante porque no hay pasarela real).
 
 ## 7. Checklist antes de publicar
 
-- [ ] Base de datos migrada a PostgreSQL y accesible desde producción.
+- [ ] Base de datos PostgreSQL de producción creada, con `DATABASE_URL`
+      configurada y `npx prisma migrate deploy` ejecutado contra ella.
 - [ ] Todas las contraseñas y secretos de demostración sustituidos.
 - [ ] Almacenamiento de archivos migrado a un servicio de objetos.
 - [ ] Textos legales (`/aviso-legal`, `/privacidad`, `/cookies`,

@@ -104,7 +104,7 @@ por fotografía real:
 
 `/admin/contenido` permite gestionar **preguntas frecuentes** y
 **testimonios** directamente contra la base de datos (crear y eliminar),
-con persistencia real en SQLite. Los servicios, proyectos de portfolio,
+con persistencia real en PostgreSQL. Los servicios, proyectos de portfolio,
 equipo y artículos también existen como registros en base de datos
 (poblados por el seed, editables vía Prisma Studio), pero **las páginas
 públicas de este contenido se generan a partir de los archivos de datos

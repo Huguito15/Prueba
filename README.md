@@ -45,7 +45,8 @@ autenticación con contraseñas cifradas.
 
 - Next.js 14 (App Router) + TypeScript estricto
 - Tailwind CSS + componentes propios sobre Radix UI
-- Prisma + SQLite (desarrollo); preparado para PostgreSQL (ver `DEPLOYMENT.md`)
+- Prisma + PostgreSQL (mismo motor en desarrollo y producción; ver
+  `DEPLOYMENT.md` para proveedores gratuitos como Neon o Vercel Postgres)
 - Auth.js (next-auth v5) con proveedor Credentials, contraseñas con bcrypt
 - next-intl para internacionalización
 - Zod + React Hook Form
@@ -68,10 +69,20 @@ cp .env.example .env
 
 ## Base de datos
 
-SQLite en desarrollo, sin necesidad de instalar nada adicional.
+El proyecto usa **PostgreSQL** tanto en desarrollo como en producción.
+Necesitas una instancia accesible antes de continuar — dos opciones
+igual de válidas:
+
+- **Local**: instala PostgreSQL o levántalo con Docker
+  (`docker run --name aurea-db -e POSTGRES_PASSWORD=postgres -e POSTGRES_DB=aurea -p 5432:5432 -d postgres:16`)
+  y usa `DATABASE_URL="postgresql://postgres:postgres@localhost:5432/aurea"`.
+- **En la nube (gratis)**: crea una base de datos en
+  [Neon](https://neon.tech), [Vercel Postgres](https://vercel.com/storage/postgres)
+  o [Supabase](https://supabase.com) y copia la cadena de conexión que te
+  den en `DATABASE_URL`.
 
 ```bash
-npm run db:migrate    # aplica las migraciones (crea prisma/dev.db)
+npm run db:migrate    # aplica las migraciones
 npm run db:seed       # puebla la base de datos con datos de demostración
 npm run db:studio     # explorador visual de la base de datos (opcional)
 ```
@@ -151,8 +162,14 @@ antes de publicar en producción (base de datos, secretos, integraciones).
 
 ## Resolución de problemas
 
-- **`Error: P1001` o base de datos no encontrada**: ejecuta
-  `npm run db:migrate` antes de `npm run db:seed`.
+- **`Error: P1001` o "Can't reach database server"**: comprueba que
+  `DATABASE_URL` apunta a una instancia de PostgreSQL accesible y que
+  ejecutaste `npm run db:migrate` antes de `npm run db:seed`.
+- **El build falla en Vercel (u otro proveedor) con un error de Prisma**:
+  confirma que el `postinstall` (`prisma generate`) se ejecuta durante el
+  build — ya está definido en `package.json`, pero algunos proveedores
+  requieren activar explícitamente los scripts de instalación. Ver
+  `DEPLOYMENT.md` para el detalle paso a paso de despliegue en Vercel.
 - **Login no funciona / sesión no persiste**: comprueba que `AUTH_SECRET`
   esté definido en `.env` y que `NEXTAUTH_URL` coincida con la URL desde
   la que accedes.

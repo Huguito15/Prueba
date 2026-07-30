@@ -1,15 +1,16 @@
 // AUREA Habitat — modelo de datos
-// SQLite en desarrollo. Para migrar a PostgreSQL solo hay que cambiar
-// `provider` y `url` de este datasource (ver DEPLOYMENT.md). El esquema
-// evita construcciones específicas de Postgres para que la migración sea
-// directa.
+// PostgreSQL tanto en desarrollo como en producción (ver DEPLOYMENT.md
+// para opciones de proveedor: Neon, Vercel Postgres, Supabase o una
+// instancia local). Los estados se modelan como `String` (ver
+// src/lib/enums.ts) en lugar de enums nativos de Postgres para mantener
+// el esquema simple y evitar migraciones de tipo al ajustar valores.
 
 generator client {
   provider = "prisma-client-js"
 }
 
 datasource db {
-  provider = "sqlite"
+  provider = "postgresql"
   url      = env("DATABASE_URL")
 }
 
