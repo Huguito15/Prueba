@@ -27,8 +27,8 @@ export function Accordion({ items }: { items: AccordionItemData[] }) {
               />
             </RadixAccordion.Trigger>
           </RadixAccordion.Header>
-          <RadixAccordion.Content className="overflow-hidden pb-5 text-sm leading-relaxed text-text-muted data-[state=open]:animate-fade-in">
-            {item.answer}
+          <RadixAccordion.Content className="overflow-hidden text-sm leading-relaxed text-text-muted motion-safe:data-[state=open]:animate-accordion-down motion-safe:data-[state=closed]:animate-accordion-up">
+            <div className="pb-5">{item.answer}</div>
           </RadixAccordion.Content>
         </RadixAccordion.Item>
       ))}

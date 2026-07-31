@@ -34,8 +34,34 @@ export default async function HomePage() {
   const caseStudy = getPortfolioProjectBySlug("casa-llum")!;
   const recentArticles = articles.slice(0, 3);
 
+  const averageRating =
+    testimonials.reduce((sum, item) => sum + item.rating, 0) / testimonials.length;
+
+  const reviewsJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "ProfessionalService",
+    name: "AUREA Habitat",
+    url: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
+    aggregateRating: {
+      "@type": "AggregateRating",
+      ratingValue: averageRating.toFixed(1),
+      reviewCount: testimonials.length,
+    },
+    review: testimonials.map((item) => ({
+      "@type": "Review",
+      reviewRating: { "@type": "Rating", ratingValue: item.rating },
+      author: { "@type": "Person", name: item.authorName },
+      reviewBody: item.quote,
+    })),
+  };
+
   return (
     <div>
+      {/* eslint-disable-next-line react/no-danger */}
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(reviewsJsonLd) }}
+      />
       {/* Hero */}
       <section className="relative flex min-h-[85vh] items-end overflow-hidden bg-charcoal text-warm-white">
         <Image

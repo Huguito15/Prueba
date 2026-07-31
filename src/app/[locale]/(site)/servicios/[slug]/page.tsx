@@ -8,6 +8,7 @@ import { ProjectCard } from "@/components/marketing/project-card";
 import { services, getServiceBySlug } from "@/modules/content/data/services";
 import { portfolioProjects } from "@/modules/content/data/portfolio";
 import { buildLanguageAlternates } from "@/lib/hreflang";
+import { business } from "@/lib/business";
 
 export function generateStaticParams() {
   return services.map((s) => ({ slug: s.slug }));
@@ -41,8 +42,27 @@ export default async function ServiceDetailPage({
     .filter((p) => p.serviceSlug === slug)
     .slice(0, 3);
 
+  const serviceJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    serviceType: service.name,
+    name: service.name,
+    description: service.shortDesc,
+    areaServed: business.workZones,
+    provider: {
+      "@type": "ProfessionalService",
+      name: "AUREA Habitat",
+      url: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
+    },
+  };
+
   return (
     <div>
+      {/* eslint-disable-next-line react/no-danger */}
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceJsonLd) }}
+      />
       <section className="relative flex min-h-[50vh] items-end bg-charcoal text-warm-white">
         <Image
           src={service.heroImage}
