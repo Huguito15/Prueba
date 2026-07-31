@@ -31,7 +31,7 @@ export function RadioCardGroup({
             className={cn(
               "flex min-h-11 cursor-pointer items-center gap-3 rounded-sm border px-4 py-3 text-sm transition-colors",
               checked
-                ? "border-charcoal bg-ivory font-medium"
+                ? "border-foreground bg-surface font-medium"
                 : "border-border hover:border-stone"
             )}
           >
@@ -41,7 +41,7 @@ export function RadioCardGroup({
               value={option.value}
               checked={checked}
               onChange={() => onChange(option.value)}
-              className="h-4 w-4 accent-charcoal"
+              className="h-4 w-4 accent-terracotta-deep"
             />
             {option.label}
           </label>

@@ -45,7 +45,7 @@ export function ContactForm() {
 
   if (status === "success") {
     return (
-      <div className="rounded-sm border border-border bg-ivory p-8 text-center" role="status">
+      <div className="rounded-sm border border-border bg-surface p-8 text-center" role="status">
         <CheckCircle2 aria-hidden className="mx-auto h-8 w-8 text-terracotta-deep" />
         <p className="mt-4 font-medium">{t("successTitle")}</p>
         <p className="mt-2 text-sm text-text-muted">{tCommon("twoBusinessDays")}</p>

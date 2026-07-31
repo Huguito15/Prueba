@@ -7,6 +7,7 @@ import { Link } from "@/i18n/navigation";
 import { X } from "lucide-react";
 import { services } from "@/modules/content/data/services";
 import { LanguageSwitcher } from "@/components/layout/language-switcher";
+import { ThemeToggle } from "@/components/layout/theme-toggle";
 import { Button } from "@/components/ui/button";
 
 export function MobileNav({
@@ -33,7 +34,7 @@ export function MobileNav({
     <Dialog.Root open={open} onOpenChange={(v) => !v && onClose()}>
       <Dialog.Portal>
         <Dialog.Overlay className="fixed inset-0 z-50 bg-charcoal/40 animate-fade-in" />
-        <Dialog.Content className="fixed inset-y-0 right-0 z-50 flex w-full max-w-sm flex-col overflow-y-auto bg-warm-white p-6 shadow-xl">
+        <Dialog.Content className="fixed inset-y-0 right-0 z-50 flex w-full max-w-sm flex-col overflow-y-auto bg-background p-6 shadow-xl">
           <div className="flex items-center justify-between">
             <Dialog.Title className="font-serif text-lg">
               AUREA Habitat
@@ -51,7 +52,7 @@ export function MobileNav({
                 key={link.href}
                 href={link.href}
                 onClick={onClose}
-                className="rounded-sm px-2 py-3 text-lg hover:bg-ivory"
+                className="rounded-sm px-2 py-3 text-lg hover:bg-surface"
               >
                 {link.label}
               </Link>
@@ -64,7 +65,7 @@ export function MobileNav({
                 key={s.slug}
                 href={`/servicios/${s.slug}`}
                 onClick={onClose}
-                className="rounded-sm px-2 py-2 text-sm text-text-muted hover:bg-ivory hover:text-charcoal"
+                className="rounded-sm px-2 py-2 text-sm text-text-muted hover:bg-surface hover:text-foreground"
               >
                 {s.name}
               </Link>
@@ -72,7 +73,10 @@ export function MobileNav({
           </nav>
 
           <div className="mt-auto flex flex-col gap-3 pt-8">
-            <LanguageSwitcher />
+            <div className="flex items-center justify-between gap-3">
+              <LanguageSwitcher className="flex-1" />
+              <ThemeToggle />
+            </div>
             {session?.user ? (
               <>
                 <Button

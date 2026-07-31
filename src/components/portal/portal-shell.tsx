@@ -17,7 +17,7 @@ export function PortalShell({
   userName: string;
 }) {
   return (
-    <div className="border-b border-border bg-ivory">
+    <div className="border-b border-border bg-surface">
       <Container className="grid grid-cols-1 gap-8 py-10 lg:grid-cols-[220px_1fr]">
         <aside>
           <p className="text-xs uppercase tracking-widest text-text-muted">Portal de cliente</p>
@@ -27,7 +27,7 @@ export function PortalShell({
               <Link
                 key={item.href}
                 href={item.href}
-                className="rounded-sm px-3 py-2 text-sm hover:bg-warm-white"
+                className="rounded-sm px-3 py-2 text-sm hover:bg-background"
               >
                 {item.label}
               </Link>

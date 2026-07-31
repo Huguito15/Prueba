@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Container } from "@/components/ui/container";
 import { Breadcrumbs } from "@/components/marketing/breadcrumbs";
 import { ProjectsExplorer } from "@/components/marketing/projects-explorer";
+import { Reveal } from "@/components/ui/reveal";
 import { portfolioProjects } from "@/modules/content/data/portfolio";
 
 export const metadata: Metadata = {
@@ -26,7 +27,9 @@ export default function ProyectosPage() {
 
       <section className="py-16 sm:py-24">
         <Container>
-          <ProjectsExplorer projects={portfolioProjects} />
+          <Reveal>
+            <ProjectsExplorer projects={portfolioProjects} />
+          </Reveal>
         </Container>
       </section>
     </div>

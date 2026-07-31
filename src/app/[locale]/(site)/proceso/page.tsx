@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Container } from "@/components/ui/container";
 import { Breadcrumbs } from "@/components/marketing/breadcrumbs";
 import { Button } from "@/components/ui/button";
+import { Reveal } from "@/components/ui/reveal";
 import { processSteps } from "@/lib/business";
 
 export const metadata: Metadata = {
@@ -54,7 +55,10 @@ export default function ProcesoPage() {
       <section className="py-16 sm:py-24">
         <Container className="flex flex-col gap-16">
           {processSteps.map((step, i) => (
-            <div key={step.key} className="grid grid-cols-1 gap-6 border-t border-border pt-8 sm:grid-cols-[auto_1fr] sm:gap-12">
+            <Reveal
+              key={step.key}
+              className="grid grid-cols-1 gap-6 border-t border-border pt-8 sm:grid-cols-[auto_1fr] sm:gap-12"
+            >
               <span className="font-serif text-4xl text-stone">0{i + 1}</span>
               <div>
                 <h2 className="text-2xl">{step.title}</h2>
@@ -65,7 +69,7 @@ export default function ProcesoPage() {
                   ))}
                 </ul>
               </div>
-            </div>
+            </Reveal>
           ))}
         </Container>
       </section>

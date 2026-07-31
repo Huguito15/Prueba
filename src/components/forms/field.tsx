@@ -21,7 +21,7 @@ export function Field({
   const hintId = `${htmlFor}-hint`;
   return (
     <div className={cn("flex flex-col gap-1.5", className)}>
-      <label htmlFor={htmlFor} className="text-sm font-medium text-charcoal">
+      <label htmlFor={htmlFor} className="text-sm font-medium text-foreground">
         {label}
         {required ? <span aria-hidden className="text-terracotta-deep"> *</span> : null}
         {!required && !hint ? (
@@ -44,4 +44,4 @@ export function Field({
 }
 
 export const inputClasses =
-  "min-h-11 w-full rounded-sm border border-border bg-warm-white px-3 text-sm text-charcoal placeholder:text-text-muted focus:border-charcoal";
+  "min-h-11 w-full rounded-sm border border-border bg-background px-3 text-sm text-foreground placeholder:text-text-muted focus:border-foreground";

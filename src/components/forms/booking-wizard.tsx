@@ -91,11 +91,11 @@ export function BookingWizard() {
 
   if (step === "confirmed") {
     return (
-      <div className="rounded-md border border-border bg-warm-white p-8 text-center">
+      <div className="rounded-md border border-border bg-background p-8 text-center">
         <CheckCircle2 aria-hidden className="mx-auto h-10 w-10 text-terracotta-deep" />
         <h2 className="mt-4 text-2xl">Consulta confirmada</h2>
         <p className="mt-2 text-sm text-text-muted">
-          Referencia <strong className="text-charcoal">{reference}</strong>
+          Referencia <strong className="text-foreground">{reference}</strong>
         </p>
         <p className="mt-4 text-sm text-text-muted">
           Te hemos enviado la confirmación por correo, con un enlace para cancelar o
@@ -123,7 +123,7 @@ export function BookingWizard() {
               <button
                 key={c.slug}
                 onClick={() => handleSelectType(c.slug)}
-                className="flex items-center justify-between rounded-sm border border-border p-5 text-left hover:border-charcoal"
+                className="flex items-center justify-between rounded-sm border border-border p-5 text-left hover:border-foreground"
               >
                 <span>
                   <span className="block font-medium">{c.name}</span>
@@ -161,7 +161,7 @@ export function BookingWizard() {
                         setTime(t);
                         setStep("contact");
                       }}
-                      className="min-h-11 rounded-sm border border-border px-4 text-sm hover:border-charcoal"
+                      className="min-h-11 rounded-sm border border-border px-4 text-sm hover:border-foreground"
                     >
                       {t}
                     </button>
@@ -261,7 +261,7 @@ export function BookingWizard() {
           </div>
 
           {!isStripeConfiguredClient() ? (
-            <div className="mt-6 rounded-sm border border-dashed border-terracotta-deep bg-ivory p-5">
+            <div className="mt-6 rounded-sm border border-dashed border-terracotta-deep bg-surface p-5">
               <p className="text-xs font-medium uppercase tracking-widest text-terracotta-deep">
                 Modo de demostración
               </p>

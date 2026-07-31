@@ -24,8 +24,8 @@ export default async function PortalLoginPage({
           documentos, mensajes y facturas.
         </p>
 
-        <div className="mt-8 rounded-sm border border-border bg-ivory p-4 text-xs text-text-muted">
-          <p className="font-medium text-charcoal">Cuentas de demostración</p>
+        <div className="mt-8 rounded-sm border border-border bg-surface p-4 text-xs text-text-muted">
+          <p className="font-medium text-foreground">Cuentas de demostración</p>
           <p className="mt-1">Cliente: cliente@aureahabitat.local / DemoCliente2026!</p>
           <p>Gestor: gestor@aureahabitat.local / DemoGestor2026!</p>
           <p>Administrador: admin@aureahabitat.local / DemoAdmin2026!</p>

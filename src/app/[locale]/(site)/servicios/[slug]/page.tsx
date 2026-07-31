@@ -70,7 +70,7 @@ export default async function ServiceDetailPage({
             </p>
             {service.fromPrice ? (
               <p className="mt-6 border-t border-border pt-6 text-sm text-text-muted">
-                <strong className="text-charcoal">Rango orientativo:</strong>{" "}
+                <strong className="text-foreground">Rango orientativo:</strong>{" "}
                 {service.fromPrice}. Cada proyecto requiere un estudio
                 personalizado; esta cifra no constituye un presupuesto.
               </p>
@@ -100,7 +100,7 @@ export default async function ServiceDetailPage({
       </section>
 
       {relatedProjects.length > 0 ? (
-        <section className="bg-ivory py-16 sm:py-24">
+        <section className="bg-surface py-16 sm:py-24">
           <Container>
             <h2 className="text-3xl">Proyectos relacionados</h2>
             <div className="mt-10 grid grid-cols-1 gap-10 sm:grid-cols-3">

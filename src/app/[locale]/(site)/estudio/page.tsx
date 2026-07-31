@@ -4,6 +4,7 @@ import { Container } from "@/components/ui/container";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { Breadcrumbs } from "@/components/marketing/breadcrumbs";
 import { Button } from "@/components/ui/button";
+import { Reveal } from "@/components/ui/reveal";
 import { business, team, values, differentiators } from "@/lib/business";
 
 export const metadata: Metadata = {
@@ -23,57 +24,65 @@ export default function EstudioPage() {
 
       <section className="py-16 sm:py-24">
         <Container className="max-w-3xl">
-          <p className="text-xs font-medium uppercase tracking-[0.2em] text-terracotta-deep">
-            El estudio
-          </p>
-          <h1 className="mt-4 text-4xl sm:text-5xl">
-            Diseñamos y ejecutamos espacios que mejoran la forma de vivir
-          </h1>
-          <p className="mt-6 text-lg leading-relaxed text-text-muted">
-            AUREA Habitat es un estudio especializado en transformar viviendas,
-            villas, áticos, oficinas boutique y pequeños hoteles mediante
-            proyectos integrales de arquitectura, interiorismo, reforma y
-            dirección de obra. Combinamos diseño contemporáneo, materiales
-            naturales, eficiencia energética, artesanía local y gestión completa
-            del proyecto, con sedes en Barcelona y Madrid.
-          </p>
+          <Reveal>
+            <p className="text-xs font-medium uppercase tracking-[0.2em] text-terracotta-deep">
+              El estudio
+            </p>
+            <h1 className="mt-4 text-4xl sm:text-5xl">
+              Diseñamos y ejecutamos espacios que mejoran la forma de vivir
+            </h1>
+            <p className="mt-6 text-lg leading-relaxed text-text-muted">
+              AUREA Habitat es un estudio especializado en transformar viviendas,
+              villas, áticos, oficinas boutique y pequeños hoteles mediante
+              proyectos integrales de arquitectura, interiorismo, reforma y
+              dirección de obra. Combinamos diseño contemporáneo, materiales
+              naturales, eficiencia energética, artesanía local y gestión completa
+              del proyecto, con sedes en Barcelona y Madrid.
+            </p>
+          </Reveal>
         </Container>
       </section>
 
-      <section className="bg-ivory py-16 sm:py-24">
+      <section className="bg-surface py-16 sm:py-24">
         <Container>
-          <SectionHeading eyebrow="Nuestros valores" title="Lo que guía cada proyecto" />
-          <ul className="mt-10 grid grid-cols-2 gap-6 sm:grid-cols-4">
+          <Reveal>
+            <SectionHeading eyebrow="Nuestros valores" title="Lo que guía cada proyecto" />
+          </Reveal>
+          <Reveal delay={0.1} as="ul" className="mt-10 grid grid-cols-2 gap-6 sm:grid-cols-4">
             {values.map((value) => (
-              <li key={value} className="border-t border-charcoal pt-3 text-sm font-medium">
+              <li key={value} className="border-t border-foreground pt-3 text-sm font-medium">
                 {value}
               </li>
             ))}
-          </ul>
+          </Reveal>
         </Container>
       </section>
 
       <section className="py-16 sm:py-24">
         <Container>
-          <SectionHeading eyebrow="Diferenciadores" title="Por qué eligen AUREA Habitat" />
-          <ul className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2">
+          <Reveal>
+            <SectionHeading eyebrow="Diferenciadores" title="Por qué eligen AUREA Habitat" />
+          </Reveal>
+          <Reveal delay={0.1} as="ul" className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2">
             {differentiators.map((item) => (
               <li key={item} className="flex gap-3 border-b border-border py-3 text-sm">
                 <span aria-hidden className="text-terracotta-deep">—</span>
                 {item}
               </li>
             ))}
-          </ul>
+          </Reveal>
         </Container>
       </section>
 
-      <section className="bg-ivory py-16 sm:py-24">
+      <section className="bg-surface py-16 sm:py-24">
         <Container>
-          <SectionHeading eyebrow="Equipo" title="Un equipo multidisciplinar" />
-          <div className="mt-12 grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-5">
+          <Reveal>
+            <SectionHeading eyebrow="Equipo" title="Un equipo multidisciplinar" />
+          </Reveal>
+          <Reveal delay={0.1} className="mt-12 grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-5">
             {team.map((member) => (
               <div key={member.slug}>
-                <div className="relative aspect-[3/4] overflow-hidden bg-warm-white">
+                <div className="relative aspect-[3/4] overflow-hidden bg-background">
                   <Image
                     src={member.photo}
                     alt={`Retrato de ${member.name}, ${member.role}`}
@@ -87,14 +96,14 @@ export default function EstudioPage() {
                 <p className="mt-2 text-sm text-text-muted">{member.bio}</p>
               </div>
             ))}
-          </div>
+          </Reveal>
         </Container>
       </section>
 
       <section className="py-16 sm:py-24">
         <Container className="grid grid-cols-1 gap-10 sm:grid-cols-2">
           {business.offices.map((office) => (
-            <div key={office.city} className="border border-border p-8">
+            <Reveal key={office.city} className="border border-border p-8">
               <h3 className="text-2xl">{office.city}</h3>
               <p className="mt-2 text-text-muted">{office.address}</p>
               <p className="text-text-muted">{office.postalCode}</p>
@@ -102,21 +111,23 @@ export default function EstudioPage() {
                 {business.hours.weekdays}. {business.hours.friday}.
               </p>
               <p className="text-sm text-text-muted">{business.hours.note}</p>
-            </div>
+            </Reveal>
           ))}
         </Container>
       </section>
 
       <section className="bg-charcoal py-20 text-warm-white">
         <Container className="max-w-xl text-center">
-          <h2 className="text-3xl">¿Quieres conocer al equipo?</h2>
-          <p className="mt-4 text-warm-white/80">
-            Reserva una consulta inicial y habla directamente con uno de nuestros
-            arquitectos o interioristas.
-          </p>
-          <Button href="/consulta" variant="terracotta" className="mt-8">
-            Reservar una consulta
-          </Button>
+          <Reveal>
+            <h2 className="text-3xl">¿Quieres conocer al equipo?</h2>
+            <p className="mt-4 text-warm-white/80">
+              Reserva una consulta inicial y habla directamente con uno de nuestros
+              arquitectos o interioristas.
+            </p>
+            <Button href="/consulta" variant="terracotta" className="mt-8">
+              Reservar una consulta
+            </Button>
+          </Reveal>
         </Container>
       </section>
     </div>

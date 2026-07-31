@@ -5,6 +5,7 @@ import { Container } from "@/components/ui/container";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { Button } from "@/components/ui/button";
 import { Link } from "@/i18n/navigation";
+import { Reveal } from "@/components/ui/reveal";
 import { ProjectCard } from "@/components/marketing/project-card";
 import { ArticleCard } from "@/components/marketing/article-card";
 import { TestimonialCard } from "@/components/marketing/testimonial-card";
@@ -70,43 +71,49 @@ export default async function HomePage() {
       {/* Introducción */}
       <section className="py-20 sm:py-28">
         <Container>
-          <SectionHeading
-            eyebrow={t("introEyebrow")}
-            title={t("introTitle")}
-            description={t("introText")}
-            align="center"
-            className="mx-auto"
-          />
+          <Reveal>
+            <SectionHeading
+              eyebrow={t("introEyebrow")}
+              title={t("introTitle")}
+              description={t("introText")}
+              align="center"
+              className="mx-auto"
+            />
+          </Reveal>
         </Container>
       </section>
 
       {/* Selección de proyectos */}
-      <section className="bg-ivory py-20 sm:py-28">
+      <section className="bg-surface py-20 sm:py-28">
         <Container>
-          <div className="flex flex-wrap items-end justify-between gap-6">
-            <SectionHeading eyebrow={t("portfolioEyebrow")} title={t("portfolioTitle")} />
-            <Button href="/proyectos" variant="link">
-              {tCta("seeAllProjects")} →
-            </Button>
-          </div>
-          <div className="mt-12 grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-4">
+          <Reveal>
+            <div className="flex flex-wrap items-end justify-between gap-6">
+              <SectionHeading eyebrow={t("portfolioEyebrow")} title={t("portfolioTitle")} />
+              <Button href="/proyectos" variant="link">
+                {tCta("seeAllProjects")} →
+              </Button>
+            </div>
+          </Reveal>
+          <Reveal delay={0.1} className="mt-12 grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-4">
             {featured.map((project) => (
               <ProjectCard key={project.slug} project={project} />
             ))}
-          </div>
+          </Reveal>
         </Container>
       </section>
 
       {/* Servicios */}
       <section className="py-20 sm:py-28">
         <Container>
-          <SectionHeading eyebrow={t("servicesEyebrow")} title={t("servicesTitle")} align="center" className="mx-auto" />
-          <div className="mt-12 grid grid-cols-1 gap-px overflow-hidden bg-border sm:grid-cols-2 lg:grid-cols-3">
+          <Reveal>
+            <SectionHeading eyebrow={t("servicesEyebrow")} title={t("servicesTitle")} align="center" className="mx-auto" />
+          </Reveal>
+          <Reveal delay={0.1} className="mt-12 grid grid-cols-1 gap-px overflow-hidden bg-border sm:grid-cols-2 lg:grid-cols-3">
             {services.map((service) => (
               <Link
                 key={service.slug}
                 href={`/servicios/${service.slug}`}
-                className="group flex flex-col justify-between bg-warm-white p-8 transition-colors hover:bg-ivory"
+                className="group flex flex-col justify-between bg-background p-8 transition-colors hover:bg-surface"
               >
                 <div>
                   <h3 className="text-xl">{service.name}</h3>
@@ -119,32 +126,41 @@ export default async function HomePage() {
                 </span>
               </Link>
             ))}
-          </div>
+          </Reveal>
         </Container>
       </section>
 
       {/* Propuesta diferencial */}
       <section className="bg-charcoal py-20 text-warm-white sm:py-28">
         <Container className="text-center">
-          <p className="text-xs font-medium uppercase tracking-[0.25em] text-stone">
-            {t("promiseEyebrow")}
-          </p>
-          <h2 className="mx-auto mt-6 max-w-2xl text-4xl">{t("promiseTitle")}</h2>
-          <p className="mx-auto mt-6 max-w-xl text-warm-white/80">{t("promiseText")}</p>
+          <Reveal>
+            <p className="text-xs font-medium uppercase tracking-[0.25em] text-stone">
+              {t("promiseEyebrow")}
+            </p>
+            <h2 className="mx-auto mt-6 max-w-2xl text-4xl">{t("promiseTitle")}</h2>
+            <p className="mx-auto mt-6 max-w-xl text-warm-white/80">{t("promiseText")}</p>
+          </Reveal>
         </Container>
       </section>
 
       {/* Proceso resumido */}
       <section className="py-20 sm:py-28">
         <Container>
-          <SectionHeading eyebrow={t("processEyebrow")} title={t("processTitle")} align="center" className="mx-auto" />
+          <Reveal>
+            <SectionHeading eyebrow={t("processEyebrow")} title={t("processTitle")} align="center" className="mx-auto" />
+          </Reveal>
           <ol className="mt-14 grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-6">
             {processSteps.map((step, i) => (
-              <li key={step.key} className="border-t border-charcoal pt-4">
+              <Reveal
+                key={step.key}
+                delay={i * 0.06}
+                as="li"
+                className="border-t border-foreground pt-4"
+              >
                 <span className="text-xs text-text-muted">0{i + 1}</span>
                 <h3 className="mt-2 text-lg">{step.title}</h3>
                 <p className="mt-2 text-sm text-text-muted">{step.description}</p>
-              </li>
+              </Reveal>
             ))}
           </ol>
           <div className="mt-12 text-center">
@@ -156,9 +172,9 @@ export default async function HomePage() {
       </section>
 
       {/* Caso destacado */}
-      <section className="bg-ivory py-20 sm:py-28">
+      <section className="bg-surface py-20 sm:py-28">
         <Container className="grid grid-cols-1 items-center gap-12 lg:grid-cols-2">
-          <div className="relative aspect-[4/5] overflow-hidden">
+          <Reveal className="relative aspect-[4/5] overflow-hidden">
             <Image
               src={caseStudy.heroImage}
               alt={caseStudy.heroAlt}
@@ -166,8 +182,8 @@ export default async function HomePage() {
               sizes="(min-width: 1024px) 50vw, 100vw"
               className="object-cover"
             />
-          </div>
-          <div>
+          </Reveal>
+          <Reveal delay={0.15}>
             <p className="text-xs font-medium uppercase tracking-[0.2em] text-terracotta-deep">
               {t("caseStudyEyebrow")} · {caseStudy.location}
             </p>
@@ -190,69 +206,77 @@ export default async function HomePage() {
             <Button href={`/proyectos/${caseStudy.slug}`} className="mt-8">
               {t("viewFullProject")}
             </Button>
-          </div>
+          </Reveal>
         </Container>
       </section>
 
       {/* Testimonios */}
       <section className="py-20 sm:py-28">
         <Container>
-          <SectionHeading eyebrow={t("testimonialsEyebrow")} title={t("testimonialsTitle")} align="center" className="mx-auto" />
-          <div className="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <Reveal>
+            <SectionHeading eyebrow={t("testimonialsEyebrow")} title={t("testimonialsTitle")} align="center" className="mx-auto" />
+          </Reveal>
+          <Reveal delay={0.1} className="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {testimonials.slice(0, 3).map((tItem) => (
               <TestimonialCard key={tItem.authorName} testimonial={tItem} />
             ))}
-          </div>
+          </Reveal>
         </Container>
       </section>
 
       {/* Presencia geográfica */}
       <section className="bg-olive py-16 text-warm-white">
         <Container className="text-center">
-          <p className="text-xs font-medium uppercase tracking-[0.2em] text-warm-white/70">
-            {t("whereWeWork")}
-          </p>
-          <p className="mx-auto mt-4 max-w-2xl text-lg">
-            {business.workZones.join(" · ")}
-          </p>
+          <Reveal>
+            <p className="text-xs font-medium uppercase tracking-[0.2em] text-warm-white/70">
+              {t("whereWeWork")}
+            </p>
+            <p className="mx-auto mt-4 max-w-2xl text-lg">
+              {business.workZones.join(" · ")}
+            </p>
+          </Reveal>
         </Container>
       </section>
 
       {/* Artículos recientes */}
       <section className="py-20 sm:py-28">
         <Container>
-          <div className="flex flex-wrap items-end justify-between gap-6">
-            <SectionHeading eyebrow={t("journalEyebrow")} title={t("journalTitle")} />
-            <Button href="/journal" variant="link">
-              {tCta("seeAllArticles")} →
-            </Button>
-          </div>
-          <div className="mt-12 grid grid-cols-1 gap-10 sm:grid-cols-3">
+          <Reveal>
+            <div className="flex flex-wrap items-end justify-between gap-6">
+              <SectionHeading eyebrow={t("journalEyebrow")} title={t("journalTitle")} />
+              <Button href="/journal" variant="link">
+                {tCta("seeAllArticles")} →
+              </Button>
+            </div>
+          </Reveal>
+          <Reveal delay={0.1} className="mt-12 grid grid-cols-1 gap-10 sm:grid-cols-3">
             {recentArticles.map((article) => (
               <ArticleCard key={article.slug} article={article} />
             ))}
-          </div>
+          </Reveal>
         </Container>
       </section>
 
       {/* Conversión final */}
       <section className="bg-charcoal py-24 text-warm-white">
         <Container className="max-w-2xl text-center">
-          <h2 className="text-4xl">{t("finalCtaTitle")}</h2>
-          <p className="mt-4 text-warm-white/80">{t("finalCtaText")}</p>
-          <div className="mt-8 flex flex-wrap justify-center gap-4">
-            <Button href="/cuestionario" variant="terracotta" size="lg">
-              {tCta("tellUsProject")}
-            </Button>
-            <Button
-              href="/consulta"
-              variant="secondary"
-              size="lg"
-              className="border-warm-white text-warm-white hover:bg-warm-white hover:text-charcoal"
-            >
-              {tCta("bookConsultation")}
-            </Button>
-          </div>
+          <Reveal>
+            <h2 className="text-4xl">{t("finalCtaTitle")}</h2>
+            <p className="mt-4 text-warm-white/80">{t("finalCtaText")}</p>
+            <div className="mt-8 flex flex-wrap justify-center gap-4">
+              <Button href="/cuestionario" variant="terracotta" size="lg">
+                {tCta("tellUsProject")}
+              </Button>
+              <Button
+                href="/consulta"
+                variant="secondary"
+                size="lg"
+                className="border-warm-white text-warm-white hover:bg-warm-white hover:text-charcoal"
+              >
+                {tCta("bookConsultation")}
+              </Button>
+            </div>
+          </Reveal>
         </Container>
       </section>
     </div>

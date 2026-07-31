@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Container } from "@/components/ui/container";
 import { Breadcrumbs } from "@/components/marketing/breadcrumbs";
 import { ArticleCard } from "@/components/marketing/article-card";
+import { Reveal } from "@/components/ui/reveal";
 import { articles } from "@/modules/content/data/articles";
 
 export const metadata: Metadata = {
@@ -26,11 +27,11 @@ export default function JournalPage() {
 
       <section className="py-16 sm:py-24">
         <Container>
-          <div className="grid grid-cols-1 gap-12 sm:grid-cols-2 lg:grid-cols-3">
+          <Reveal className="grid grid-cols-1 gap-12 sm:grid-cols-2 lg:grid-cols-3">
             {articles.map((article) => (
               <ArticleCard key={article.slug} article={article} />
             ))}
-          </div>
+          </Reveal>
         </Container>
       </section>
     </div>

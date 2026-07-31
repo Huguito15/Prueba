@@ -6,6 +6,7 @@ import { useSession, signOut } from "next-auth/react";
 import { Link, usePathname } from "@/i18n/navigation";
 import { Button } from "@/components/ui/button";
 import { LanguageSwitcher } from "@/components/layout/language-switcher";
+import { ThemeToggle } from "@/components/layout/theme-toggle";
 import { MobileNav } from "@/components/layout/mobile-nav";
 import { services } from "@/modules/content/data/services";
 import { Menu } from "lucide-react";
@@ -26,7 +27,7 @@ export function Header() {
   ];
 
   return (
-    <header className="sticky top-0 z-40 border-b border-border bg-warm-white/95 backdrop-blur">
+    <header className="sticky top-0 z-40 border-b border-border bg-background/95 backdrop-blur">
       <div className="container mx-auto flex h-20 items-center justify-between px-6">
         <Link href="/" className="font-serif text-xl tracking-wide">
           AUREA <span className="text-terracotta-deep">Habitat</span>
@@ -51,12 +52,12 @@ export function Header() {
             </button>
             {servicesOpen ? (
               <div className="absolute left-1/2 top-full w-[640px] -translate-x-1/2 pt-4">
-                <div className="grid grid-cols-2 gap-1 rounded-md border border-border bg-warm-white p-4 shadow-lg">
+                <div className="grid grid-cols-2 gap-1 rounded-md border border-border bg-background p-4 shadow-lg">
                   {services.map((service) => (
                     <Link
                       key={service.slug}
                       href={`/servicios/${service.slug}`}
-                      className="rounded-sm p-3 text-sm hover:bg-ivory"
+                      className="rounded-sm p-3 text-sm hover:bg-surface"
                       onClick={() => setServicesOpen(false)}
                     >
                       <span className="block font-medium">{service.name}</span>
@@ -90,6 +91,7 @@ export function Header() {
         </nav>
 
         <div className="hidden items-center gap-3 lg:flex">
+          <ThemeToggle />
           <LanguageSwitcher />
           {session?.user ? (
             <>

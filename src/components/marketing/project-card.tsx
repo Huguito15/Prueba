@@ -9,7 +9,7 @@ export function ProjectCard({ project }: { project: PortfolioProjectData }) {
       className="group block"
       data-analytics="project-card"
     >
-      <div className="relative aspect-[4/5] overflow-hidden bg-ivory">
+      <div className="relative aspect-[4/5] overflow-hidden bg-surface">
         <Image
           src={project.heroImage}
           alt={project.heroAlt}

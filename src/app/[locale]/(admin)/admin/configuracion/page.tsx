@@ -38,7 +38,7 @@ export default async function AdminSettingsPage() {
         <ul className="mt-3 flex flex-col gap-2 text-xs text-text-muted">
           {auditLogs.map((log) => (
             <li key={log.id} className="border-b border-border pb-2">
-              <span className="font-medium text-charcoal">{log.action}</span> · {log.entity}
+              <span className="font-medium text-foreground">{log.action}</span> · {log.entity}
               {log.detail ? ` · ${log.detail}` : ""} — {log.actor?.name ?? "Sistema"} · {formatDate(log.createdAt)}
             </li>
           ))}

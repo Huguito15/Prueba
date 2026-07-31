@@ -24,7 +24,7 @@ export default async function GraciasPage({
         <h1 className="mt-4 text-4xl">Gracias por contarnos tu proyecto</h1>
         {ref ? (
           <p className="mt-4 text-sm text-text-muted">
-            Tu número de solicitud es <strong className="text-charcoal">{ref}</strong>. Consérvalo por si necesitas
+            Tu número de solicitud es <strong className="text-foreground">{ref}</strong>. Consérvalo por si necesitas
             hacer referencia a él.
           </p>
         ) : null}

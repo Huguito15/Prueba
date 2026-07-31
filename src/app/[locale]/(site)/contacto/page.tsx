@@ -3,6 +3,7 @@ import { getTranslations } from "next-intl/server";
 import { Container } from "@/components/ui/container";
 import { Breadcrumbs } from "@/components/marketing/breadcrumbs";
 import { ContactForm } from "@/components/forms/contact-form";
+import { Reveal } from "@/components/ui/reveal";
 import { business } from "@/lib/business";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -31,14 +32,14 @@ export default async function ContactoPage() {
 
       <section className="py-16 sm:py-24">
         <Container className="grid grid-cols-1 gap-16 lg:grid-cols-2">
-          <div>
+          <Reveal>
             <h2 className="text-2xl">{t("formTitle")}</h2>
             <div className="mt-6">
               <ContactForm />
             </div>
-          </div>
+          </Reveal>
 
-          <div className="flex flex-col gap-10">
+          <Reveal delay={0.1} className="flex flex-col gap-10">
             <div>
               <h2 className="text-2xl">{t("directContact")}</h2>
               <ul className="mt-4 flex flex-col gap-2 text-sm">
@@ -95,7 +96,7 @@ export default async function ContactoPage() {
               <p className="text-sm text-text-muted">{business.hours.weekend}.</p>
               <p className="mt-2 text-sm text-text-muted">{business.hours.note}</p>
             </div>
-          </div>
+          </Reveal>
         </Container>
       </section>
     </div>

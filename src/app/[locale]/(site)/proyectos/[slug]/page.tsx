@@ -102,7 +102,7 @@ export default async function ProjectDetailPage({
         </Container>
       </section>
 
-      <section className="bg-ivory py-16 sm:py-24">
+      <section className="bg-surface py-16 sm:py-24">
         <Container className="grid grid-cols-1 gap-16 lg:grid-cols-2">
           {sections.map(({ key, title }) => (
             <div key={key}>
@@ -150,13 +150,13 @@ export default async function ProjectDetailPage({
 
       <nav aria-label="Navegación entre proyectos" className="border-t border-border">
         <Container className="grid grid-cols-2 divide-x divide-border">
-          <Link href={`/proyectos/${prev.slug}`} className="py-8 pr-6 hover:bg-ivory">
+          <Link href={`/proyectos/${prev.slug}`} className="py-8 pr-6 hover:bg-surface">
             <span className="text-xs uppercase tracking-widest text-text-muted">
               Proyecto anterior
             </span>
             <p className="mt-2 text-lg">{prev.name}</p>
           </Link>
-          <Link href={`/proyectos/${next.slug}`} className="py-8 pl-6 text-right hover:bg-ivory">
+          <Link href={`/proyectos/${next.slug}`} className="py-8 pl-6 text-right hover:bg-surface">
             <span className="text-xs uppercase tracking-widest text-text-muted">
               Proyecto siguiente
             </span>

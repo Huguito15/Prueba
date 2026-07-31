@@ -5,6 +5,22 @@
 @layer base {
   :root {
     color-scheme: light;
+    /* Tokens de tema (RGB sin comas, para opacidad vía Tailwind) */
+    --background: 251 249 245; /* warm-white */
+    --surface: 244 240 232; /* ivory */
+    --foreground: 32 33 31; /* charcoal */
+    --muted-foreground: 103 103 97; /* gris texto */
+    --border-color: 221 215 206; /* bordes */
+  }
+
+  :root[data-theme="dark"],
+  .dark {
+    color-scheme: dark;
+    --background: 23 24 22;
+    --surface: 34 35 31;
+    --foreground: 240 237 230;
+    --muted-foreground: 168 162 150;
+    --border-color: 58 59 54;
   }
 
   * {
@@ -16,14 +32,14 @@
   }
 
   body {
-    @apply bg-warm-white text-charcoal font-sans antialiased;
+    @apply bg-background text-foreground font-sans antialiased transition-colors duration-300;
   }
 
   h1,
   h2,
   h3,
   h4 {
-    @apply font-serif font-normal tracking-tight text-charcoal;
+    @apply font-serif font-normal tracking-tight text-foreground;
   }
 
   a {
@@ -62,5 +78,32 @@
     animation-iteration-count: 1 !important;
     transition-duration: 0.001ms !important;
     scroll-behavior: auto !important;
+  }
+}
+
+/* Shimmer para skeletons de imagen */
+@keyframes shimmer {
+  0% {
+    background-position: -400px 0;
+  }
+  100% {
+    background-position: 400px 0;
+  }
+}
+
+.skeleton-shimmer {
+  background: linear-gradient(
+    90deg,
+    rgb(var(--border-color) / 0.4) 0%,
+    rgb(var(--muted-foreground) / 0.25) 50%,
+    rgb(var(--border-color) / 0.4) 100%
+  );
+  background-size: 800px 100%;
+  animation: shimmer 1.6s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skeleton-shimmer {
+    animation: none;
   }
 }

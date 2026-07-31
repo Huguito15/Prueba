@@ -15,14 +15,14 @@ export default function AccesibilidadPage() {
         <h1 className="mt-6 text-4xl">Declaración de accesibilidad</h1>
 
         <div className="mt-10 flex flex-col gap-6 text-sm leading-relaxed text-text-muted">
-          <p className="rounded-sm border border-terracotta-deep bg-ivory p-4 text-charcoal">
+          <p className="rounded-sm border border-terracotta-deep bg-surface p-4 text-foreground">
             Esta declaración describe el nivel de accesibilidad perseguido en
             esta plataforma de demostración. Antes de publicar en producción,
             debe completarse con una auditoría de accesibilidad real.
           </p>
 
           <section>
-            <h2 className="text-lg text-charcoal">Nivel de conformidad</h2>
+            <h2 className="text-lg text-foreground">Nivel de conformidad</h2>
             <p>
               Este sitio se ha diseñado con el objetivo de cumplir el nivel AA
               de las Pautas de Accesibilidad para el Contenido Web (WCAG) 2.2,
@@ -34,7 +34,7 @@ export default function AccesibilidadPage() {
           </section>
 
           <section>
-            <h2 className="text-lg text-charcoal">Medidas implementadas</h2>
+            <h2 className="text-lg text-foreground">Medidas implementadas</h2>
             <ul className="flex flex-col gap-2">
               <li>— Enlace para saltar al contenido principal en cada página.</li>
               <li>— Menú móvil y modales gestionados como diálogos accesibles.</li>
@@ -45,7 +45,7 @@ export default function AccesibilidadPage() {
           </section>
 
           <section>
-            <h2 className="text-lg text-charcoal">Limitaciones conocidas</h2>
+            <h2 className="text-lg text-foreground">Limitaciones conocidas</h2>
             <p>
               Al tratarse de una plataforma de demostración, es posible que
               existan elementos puntuales pendientes de revisión exhaustiva.
@@ -55,7 +55,7 @@ export default function AccesibilidadPage() {
           </section>
 
           <section>
-            <h2 className="text-lg text-charcoal">Contacto</h2>
+            <h2 className="text-lg text-foreground">Contacto</h2>
             <p>
               Si detectas alguna barrera de accesibilidad en este sitio, escríbenos a{" "}
               {business.emailGeneral} indicando la página y el problema encontrado.

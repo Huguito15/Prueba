@@ -112,12 +112,12 @@ export default async function ArticleDetailPage({
                 <a
                   key={s.heading}
                   href={`#${slugifyHeading(s.heading)}`}
-                  className="text-text-muted hover:text-charcoal"
+                  className="text-text-muted hover:text-foreground"
                 >
                   {s.heading}
                 </a>
               ))}
-              <a href="#preguntas-frecuentes" className="text-text-muted hover:text-charcoal">
+              <a href="#preguntas-frecuentes" className="text-text-muted hover:text-foreground">
                 Preguntas frecuentes
               </a>
             </nav>
@@ -165,7 +165,7 @@ export default async function ArticleDetailPage({
       </section>
 
       {related.length > 0 ? (
-        <section className="bg-ivory py-16 sm:py-24">
+        <section className="bg-surface py-16 sm:py-24">
           <Container>
             <h2 className="text-2xl">Artículos relacionados</h2>
             <div className="mt-10 grid grid-cols-1 gap-10 sm:grid-cols-2">

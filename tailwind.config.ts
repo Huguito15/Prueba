@@ -15,6 +15,9 @@ const config: Config = {
     },
     extend: {
       colors: {
+        // Colores de marca fijos: se usan para bandas decorativas
+        // intencionadamente oscuras/de acento (footer, hero, CTA) que no
+        // deben cambiar entre tema claro y oscuro.
         ivory: "#F4F0E8",
         "warm-white": "#FBF9F5",
         charcoal: "#20211F",
@@ -22,8 +25,12 @@ const config: Config = {
         olive: "#50584B",
         terracotta: "#A86F55",
         "terracotta-deep": "#8B5A42",
-        "text-muted": "#676761",
-        border: "#DDD7CE",
+        // Tokens de superficie/texto sensibles al tema (ver globals.css)
+        background: "rgb(var(--background) / <alpha-value>)",
+        surface: "rgb(var(--surface) / <alpha-value>)",
+        foreground: "rgb(var(--foreground) / <alpha-value>)",
+        "text-muted": "rgb(var(--muted-foreground) / <alpha-value>)",
+        border: "rgb(var(--border-color) / <alpha-value>)",
       },
       fontFamily: {
         serif: ["var(--font-serif)", "Georgia", "serif"],

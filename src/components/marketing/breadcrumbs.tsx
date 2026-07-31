@@ -12,11 +12,11 @@ export function Breadcrumbs({ items }: { items: Crumb[] }) {
         {items.map((item, i) => (
           <li key={item.label} className="flex items-center gap-1">
             {item.href ? (
-              <Link href={item.href} className="hover:text-charcoal hover:underline">
+              <Link href={item.href} className="hover:text-foreground hover:underline">
                 {item.label}
               </Link>
             ) : (
-              <span aria-current="page" className="text-charcoal">
+              <span aria-current="page" className="text-foreground">
                 {item.label}
               </span>
             )}

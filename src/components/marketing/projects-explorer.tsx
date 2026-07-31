@@ -86,7 +86,7 @@ function FilterButton({
       aria-pressed={active}
       className={cn(
         "min-h-11 rounded-full border px-4 text-sm transition-colors",
-        active ? "border-charcoal bg-charcoal text-warm-white" : "border-border hover:border-stone"
+        active ? "border-foreground bg-foreground text-background" : "border-border hover:border-stone"
       )}
     >
       {children}

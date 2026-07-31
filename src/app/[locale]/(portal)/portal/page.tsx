@@ -31,7 +31,7 @@ export default async function PortalOverviewPage() {
         ) : (
           <div className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2">
             {projects.map((project) => (
-              <div key={project.id} className="rounded-sm border border-border bg-warm-white p-6">
+              <div key={project.id} className="rounded-sm border border-border bg-background p-6">
                 <p className="text-xs uppercase tracking-widest text-text-muted">
                   {project.location}
                 </p>

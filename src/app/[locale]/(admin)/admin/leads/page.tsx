@@ -64,7 +64,7 @@ export default async function AdminLeadsPage({
             </option>
           ))}
         </select>
-        <button type="submit" className="min-h-10 rounded-sm border border-charcoal px-4 text-sm">
+        <button type="submit" className="min-h-10 rounded-sm border border-foreground px-4 text-sm">
           Filtrar
         </button>
       </form>

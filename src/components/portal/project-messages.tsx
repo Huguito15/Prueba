@@ -54,7 +54,7 @@ export function ProjectMessages({
             <div
               key={m.id}
               className={`max-w-[80%] rounded-sm p-3 text-sm ${
-                m.authorIsClient ? "self-end bg-ivory" : "self-start bg-warm-white border border-border"
+                m.authorIsClient ? "self-end bg-surface" : "self-start bg-background border border-border"
               }`}
             >
               <p>{m.body}</p>

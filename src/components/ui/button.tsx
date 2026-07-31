@@ -17,12 +17,14 @@ export const buttonVariants = cva(
   {
     variants: {
       variant: {
-        primary: "bg-charcoal text-warm-white hover:bg-terracotta-deep",
+        primary:
+          "bg-foreground text-background hover:bg-terracotta-deep hover:text-warm-white",
         secondary:
-          "bg-transparent text-charcoal border border-charcoal hover:bg-charcoal hover:text-warm-white",
-        terracotta: "bg-terracotta-deep text-warm-white hover:bg-charcoal",
-        ghost: "bg-transparent text-charcoal hover:bg-ivory",
-        link: "bg-transparent underline text-charcoal p-0 min-h-0 h-auto",
+          "bg-transparent text-foreground border border-foreground hover:bg-foreground hover:text-background",
+        terracotta:
+          "bg-terracotta-deep text-warm-white hover:bg-foreground hover:text-background",
+        ghost: "bg-transparent text-foreground hover:bg-surface",
+        link: "bg-transparent underline text-foreground p-0 min-h-0 h-auto",
       },
       size: {
         default: "h-11",

@@ -27,7 +27,7 @@ export default async function PortalProjectsPage() {
           {projects.map((project) => (
             <div
               key={project.id}
-              className="flex flex-col justify-between gap-4 rounded-sm border border-border bg-warm-white p-6 sm:flex-row sm:items-center"
+              className="flex flex-col justify-between gap-4 rounded-sm border border-border bg-background p-6 sm:flex-row sm:items-center"
             >
               <div>
                 <h2 className="text-xl">{project.name}</h2>

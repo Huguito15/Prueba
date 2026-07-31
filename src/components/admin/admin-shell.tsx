@@ -21,7 +21,7 @@ export function AdminShell({
   role: string;
 }) {
   return (
-    <div className="min-h-screen bg-ivory">
+    <div className="min-h-screen bg-surface">
       <div className="border-b border-border bg-charcoal text-warm-white">
         <Container className="flex items-center justify-between py-4">
           <p className="font-serif text-lg">
@@ -39,14 +39,14 @@ export function AdminShell({
               <Link
                 key={item.href}
                 href={item.href}
-                className="rounded-sm px-3 py-2 text-sm hover:bg-warm-white"
+                className="rounded-sm px-3 py-2 text-sm hover:bg-background"
               >
                 {item.label}
               </Link>
             ))}
           </nav>
         </aside>
-        <div className="min-w-0 rounded-sm bg-warm-white p-8">{children}</div>
+        <div className="min-w-0 rounded-sm bg-background p-8">{children}</div>
       </Container>
     </div>
   );

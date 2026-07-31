@@ -6,7 +6,7 @@ import type { ArticleData } from "@/modules/content/data/articles";
 export function ArticleCard({ article }: { article: ArticleData }) {
   return (
     <Link href={`/journal/${article.slug}`} className="group block">
-      <div className="relative aspect-[16/10] overflow-hidden bg-ivory">
+      <div className="relative aspect-[16/10] overflow-hidden bg-surface">
         <Image
           src={article.coverImage}
           alt={article.coverAlt}

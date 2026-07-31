@@ -25,17 +25,17 @@ export default async function AdminContentPage() {
     <AdminShell userName={session.user.name} role={session.user.role}>
       <h1 className="text-2xl">Contenido</h1>
 
-      <div className="mt-4 rounded-sm border border-terracotta-deep bg-ivory p-4 text-sm text-text-muted">
-        <strong className="text-charcoal">Nota sobre esta sección:</strong> las preguntas
+      <div className="mt-4 rounded-sm border border-terracotta-deep bg-surface p-4 text-sm text-text-muted">
+        <strong className="text-foreground">Nota sobre esta sección:</strong> las preguntas
         frecuentes y los testimonios que gestionas aquí se guardan en la base de
         datos y son completamente funcionales. Los servicios ({servicesCount}),
         proyectos de portfolio ({portfolioCount}), miembros del equipo ({teamCount})
         y artículos del journal ({articlesCount}) también existen como registros en
         la base de datos (visibles vía Prisma Studio), pero las páginas públicas
         de este contenido se generan a partir de los ficheros de datos tipados en
-        <code className="mx-1 rounded bg-warm-white px-1">src/modules/content/data</code>
+        <code className="mx-1 rounded bg-background px-1">src/modules/content/data</code>
         por razones de rendimiento y control editorial. Editar esos textos se hace
-        en dichos ficheros — ver <code className="rounded bg-warm-white px-1">CONTENT.md</code>.
+        en dichos ficheros — ver <code className="rounded bg-background px-1">CONTENT.md</code>.
       </div>
 
       <section className="mt-8">

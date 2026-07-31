@@ -138,7 +138,7 @@ export function FileUploader({
                 type="button"
                 onClick={() => onChange(files.filter((f) => f.id !== file.id))}
                 aria-label={`Quitar ${file.name}`}
-                className="p-1 text-text-muted hover:text-charcoal"
+                className="p-1 text-text-muted hover:text-foreground"
               >
                 <X aria-hidden className="h-4 w-4" />
               </button>
