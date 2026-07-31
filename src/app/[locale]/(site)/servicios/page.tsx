@@ -5,11 +5,13 @@ import { Link } from "@/i18n/navigation";
 import { Reveal } from "@/components/ui/reveal";
 import { ImageWithSkeleton } from "@/components/ui/image-with-skeleton";
 import { services } from "@/modules/content/data/services";
+import { buildLanguageAlternates } from "@/lib/hreflang";
 
 export const metadata: Metadata = {
   title: "Servicios",
   description:
     "Arquitectura residencial, interiorismo, reformas integrales, vivienda llave en mano, diseño sostenible e inversión inmobiliaria.",
+  alternates: { languages: buildLanguageAlternates("/servicios") },
 };
 
 export default function ServiciosPage() {

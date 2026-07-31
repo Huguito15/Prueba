@@ -11,6 +11,7 @@ import { Footer } from "@/components/layout/footer";
 import { CookieConsentBanner } from "@/components/layout/cookie-consent";
 import { Preloader } from "@/components/layout/preloader";
 import { WhatsAppFab } from "@/components/layout/whatsapp-fab";
+import { LocaleSync } from "@/components/layout/locale-sync";
 import "../globals.css";
 
 const serif = Cormorant_Garamond({
@@ -110,6 +111,7 @@ export default async function LocaleLayout({
         <NextIntlClientProvider messages={messages}>
           <Providers>
             <Preloader />
+            <LocaleSync />
             <a
               href="#main-content"
               className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[200] focus:rounded-sm focus:bg-charcoal focus:px-4 focus:py-2 focus:text-warm-white"

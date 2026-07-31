@@ -2,11 +2,13 @@ import type { Metadata } from "next";
 import { Container } from "@/components/ui/container";
 import { Breadcrumbs } from "@/components/marketing/breadcrumbs";
 import { EstimatorForm } from "@/components/forms/estimator-form";
+import { buildLanguageAlternates } from "@/lib/hreflang";
 
 export const metadata: Metadata = {
   title: "Estimador de inversión",
   description:
     "Calcula un rango orientativo de inversión para tu proyecto de arquitectura, interiorismo o reforma en menos de dos minutos.",
+  alternates: { languages: buildLanguageAlternates("/estimador") },
 };
 
 export default function EstimadorPage() {

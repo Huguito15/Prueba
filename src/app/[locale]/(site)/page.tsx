@@ -10,17 +10,20 @@ import { ImageWithSkeleton } from "@/components/ui/image-with-skeleton";
 import { ProjectCard } from "@/components/marketing/project-card";
 import { ArticleCard } from "@/components/marketing/article-card";
 import { TestimonialsCarousel } from "@/components/marketing/testimonials-carousel";
+import { Check } from "lucide-react";
 import { getFeaturedPortfolioProjects, getPortfolioProjectBySlug } from "@/modules/content/data/portfolio";
 import { services } from "@/modules/content/data/services";
 import { articles } from "@/modules/content/data/articles";
 import { testimonials } from "@/modules/content/data/testimonials";
 import { processSteps, business } from "@/lib/business";
+import { buildLanguageAlternates } from "@/lib/hreflang";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("home");
   return {
     title: "AUREA Habitat — " + t("heroTitle"),
     description: t("heroText"),
+    alternates: { languages: buildLanguageAlternates("/") },
   };
 }
 
@@ -65,6 +68,19 @@ export default async function HomePage() {
                 {tCta("exploreProjects")}
               </Button>
             </div>
+
+            <ul className="mt-8 flex flex-col gap-2 text-sm text-warm-white/80 sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-6 sm:gap-y-2">
+              {[t("heroTrust1"), t("heroTrust2"), t("heroTrust3")].map((item) => (
+                <li key={item} className="flex items-center gap-2">
+                  <Check aria-hidden className="h-4 w-4 shrink-0 text-terracotta" />
+                  {item}
+                </li>
+              ))}
+            </ul>
+
+            <p className="mt-6 max-w-md text-xs leading-relaxed text-warm-white/60">
+              {t("heroScarcity")}
+            </p>
           </div>
         </Container>
       </section>

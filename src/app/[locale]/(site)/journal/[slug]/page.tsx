@@ -9,6 +9,7 @@ import { Button } from "@/components/ui/button";
 import { ViewTracker } from "@/components/marketing/view-tracker";
 import { articles, getArticleBySlug, getRelatedArticles } from "@/modules/content/data/articles";
 import { formatDate } from "@/lib/utils";
+import { buildLanguageAlternates } from "@/lib/hreflang";
 
 export function generateStaticParams() {
   return articles.map((a) => ({ slug: a.slug }));
@@ -25,6 +26,7 @@ export async function generateMetadata({
   return {
     title: article.title,
     description: article.metaDescription,
+    alternates: { languages: buildLanguageAlternates(`/journal/${slug}`) },
     openGraph: {
       title: article.title,
       description: article.metaDescription,

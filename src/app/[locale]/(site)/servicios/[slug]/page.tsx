@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/button";
 import { ProjectCard } from "@/components/marketing/project-card";
 import { services, getServiceBySlug } from "@/modules/content/data/services";
 import { portfolioProjects } from "@/modules/content/data/portfolio";
+import { buildLanguageAlternates } from "@/lib/hreflang";
 
 export function generateStaticParams() {
   return services.map((s) => ({ slug: s.slug }));
@@ -23,6 +24,7 @@ export async function generateMetadata({
   return {
     title: service.name,
     description: service.shortDesc,
+    alternates: { languages: buildLanguageAlternates(`/servicios/${slug}`) },
   };
 }
 

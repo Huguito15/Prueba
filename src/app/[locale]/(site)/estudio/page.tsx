@@ -6,11 +6,13 @@ import { Button } from "@/components/ui/button";
 import { Reveal } from "@/components/ui/reveal";
 import { ImageWithSkeleton } from "@/components/ui/image-with-skeleton";
 import { business, team, values, differentiators } from "@/lib/business";
+import { buildLanguageAlternates } from "@/lib/hreflang";
 
 export const metadata: Metadata = {
   title: "El estudio",
   description:
     "Conoce el equipo de AUREA Habitat: arquitectura, interiorismo y dirección de obra bajo un mismo estudio, con sedes en Barcelona y Madrid.",
+  alternates: { languages: buildLanguageAlternates("/estudio") },
 };
 
 export default function EstudioPage() {

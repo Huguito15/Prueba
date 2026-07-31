@@ -3,11 +3,13 @@ import { Container } from "@/components/ui/container";
 import { Breadcrumbs } from "@/components/marketing/breadcrumbs";
 import { Accordion } from "@/components/ui/accordion";
 import { faqs } from "@/modules/content/data/faq";
+import { buildLanguageAlternates } from "@/lib/hreflang";
 
 export const metadata: Metadata = {
   title: "Preguntas frecuentes",
   description:
     "Respuestas a las preguntas más habituales sobre proceso, presupuesto, gestión a distancia, servicios y consulta inicial.",
+  alternates: { languages: buildLanguageAlternates("/preguntas-frecuentes") },
 };
 
 export default function FAQPage() {

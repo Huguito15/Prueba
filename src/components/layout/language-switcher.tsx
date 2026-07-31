@@ -4,6 +4,7 @@ import { useLocale, useTranslations } from "next-intl";
 import { usePathname, useRouter } from "@/i18n/navigation";
 import { routing } from "@/i18n/routing";
 import { trackEvent } from "@/modules/analytics/client";
+import { rememberLocale } from "@/lib/locale-storage";
 
 const LOCALE_LABELS: Record<string, string> = {
   es: "ES",
@@ -28,6 +29,7 @@ export function LanguageSwitcher({ className }: { className?: string }) {
         onChange={(e) => {
           const next = e.target.value;
           trackEvent("language_change", { from: locale, to: next });
+          rememberLocale(next);
           router.replace(pathname, { locale: next });
         }}
         className="min-h-11 rounded-sm border border-border bg-transparent px-2 text-sm"

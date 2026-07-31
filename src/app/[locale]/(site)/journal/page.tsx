@@ -4,11 +4,13 @@ import { Breadcrumbs } from "@/components/marketing/breadcrumbs";
 import { ArticleCard } from "@/components/marketing/article-card";
 import { Reveal } from "@/components/ui/reveal";
 import { articles } from "@/modules/content/data/articles";
+import { buildLanguageAlternates } from "@/lib/hreflang";
 
 export const metadata: Metadata = {
   title: "Journal",
   description:
     "Artículos sobre arquitectura, interiorismo, reformas y sostenibilidad, escritos por el equipo de AUREA Habitat.",
+  alternates: { languages: buildLanguageAlternates("/journal") },
 };
 
 export default function JournalPage() {

@@ -13,17 +13,17 @@ function isExternalHref(href: string) {
 }
 
 export const buttonVariants = cva(
-  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-sm text-sm font-medium tracking-wide transition-colors duration-200 focus-visible:outline-none disabled:pointer-events-none disabled:opacity-50 min-h-11 px-6",
+  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-sm text-sm font-medium tracking-wide transition-all duration-200 focus-visible:outline-none disabled:pointer-events-none disabled:opacity-50 min-h-11 px-6",
   {
     variants: {
       variant: {
         primary:
-          "bg-foreground text-background hover:bg-terracotta-deep hover:text-warm-white",
+          "bg-foreground text-background hover:bg-terracotta-deep hover:text-warm-white motion-safe:hover:scale-[1.02] motion-safe:active:scale-[0.97]",
         secondary:
-          "bg-transparent text-foreground border border-foreground hover:bg-foreground hover:text-background",
+          "bg-transparent text-foreground border border-foreground hover:bg-foreground hover:text-background motion-safe:hover:scale-[1.02] motion-safe:active:scale-[0.97]",
         terracotta:
-          "bg-terracotta-deep text-warm-white hover:bg-foreground hover:text-background",
-        ghost: "bg-transparent text-foreground hover:bg-surface",
+          "bg-terracotta-deep text-warm-white hover:bg-foreground hover:text-background motion-safe:hover:scale-[1.02] motion-safe:active:scale-[0.97]",
+        ghost: "bg-transparent text-foreground hover:bg-surface motion-safe:hover:scale-[1.02] motion-safe:active:scale-[0.97]",
         link: "bg-transparent underline text-foreground p-0 min-h-0 h-auto",
       },
       size: {

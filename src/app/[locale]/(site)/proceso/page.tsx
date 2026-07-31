@@ -4,11 +4,13 @@ import { Breadcrumbs } from "@/components/marketing/breadcrumbs";
 import { Button } from "@/components/ui/button";
 import { Reveal } from "@/components/ui/reveal";
 import { processSteps } from "@/lib/business";
+import { buildLanguageAlternates } from "@/lib/hreflang";
 
 export const metadata: Metadata = {
   title: "Proceso",
   description:
     "Cómo trabajamos en AUREA Habitat: escucha, análisis, diseño, presupuesto, ejecución y entrega, con un único equipo durante todo el proyecto.",
+  alternates: { languages: buildLanguageAlternates("/proceso") },
 };
 
 const detail: Record<string, string[]> = {

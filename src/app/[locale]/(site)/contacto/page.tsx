@@ -6,6 +6,7 @@ import { ContactForm } from "@/components/forms/contact-form";
 import { Reveal } from "@/components/ui/reveal";
 import { OfficeLocator } from "@/components/marketing/office-locator";
 import { business } from "@/lib/business";
+import { buildLanguageAlternates } from "@/lib/hreflang";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("contact");
@@ -13,6 +14,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return {
     title: t("title"),
     description: tCommon("twoBusinessDays"),
+    alternates: { languages: buildLanguageAlternates("/contacto") },
   };
 }
 

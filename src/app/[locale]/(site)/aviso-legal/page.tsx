@@ -2,10 +2,12 @@ import type { Metadata } from "next";
 import { Container } from "@/components/ui/container";
 import { Breadcrumbs } from "@/components/marketing/breadcrumbs";
 import { business } from "@/lib/business";
+import { buildLanguageAlternates } from "@/lib/hreflang";
 
 export const metadata: Metadata = {
   title: "Aviso legal",
   robots: { index: true, follow: true },
+  alternates: { languages: buildLanguageAlternates("/aviso-legal") },
 };
 
 export default function AvisoLegalPage() {

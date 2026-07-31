@@ -13,6 +13,7 @@ import {
   type PortfolioProjectData,
 } from "@/modules/content/data/portfolio";
 import { getServiceBySlug } from "@/modules/content/data/services";
+import { buildLanguageAlternates } from "@/lib/hreflang";
 
 export function generateStaticParams() {
   return portfolioProjects.map((p) => ({ slug: p.slug }));
@@ -29,6 +30,7 @@ export async function generateMetadata({
   return {
     title: `${project.name} — ${project.location}`,
     description: project.summary,
+    alternates: { languages: buildLanguageAlternates(`/proyectos/${slug}`) },
   };
 }
 

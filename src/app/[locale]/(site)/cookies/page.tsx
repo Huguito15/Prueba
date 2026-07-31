@@ -2,9 +2,11 @@ import type { Metadata } from "next";
 import { Container } from "@/components/ui/container";
 import { Breadcrumbs } from "@/components/marketing/breadcrumbs";
 import { CookiePreferencesManager } from "@/components/marketing/cookie-preferences-manager";
+import { buildLanguageAlternates } from "@/lib/hreflang";
 
 export const metadata: Metadata = {
   title: "Política de cookies",
+  alternates: { languages: buildLanguageAlternates("/cookies") },
 };
 
 export default function CookiesPage() {

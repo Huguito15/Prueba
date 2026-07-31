@@ -4,11 +4,13 @@ import { Breadcrumbs } from "@/components/marketing/breadcrumbs";
 import { ProjectsExplorer } from "@/components/marketing/projects-explorer";
 import { Reveal } from "@/components/ui/reveal";
 import { portfolioProjects } from "@/modules/content/data/portfolio";
+import { buildLanguageAlternates } from "@/lib/hreflang";
 
 export const metadata: Metadata = {
   title: "Proyectos",
   description:
     "Ocho proyectos de arquitectura, interiorismo, reforma integral y vivienda llave en mano en Barcelona, Madrid, Costa Brava, Baleares y Marbella.",
+  alternates: { languages: buildLanguageAlternates("/proyectos") },
 };
 
 export default function ProyectosPage() {
