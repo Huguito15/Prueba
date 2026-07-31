@@ -1,13 +1,13 @@
-import Image from "next/image";
 import { Link } from "@/i18n/navigation";
 import { formatDate } from "@/lib/utils";
+import { ImageWithSkeleton } from "@/components/ui/image-with-skeleton";
 import type { ArticleData } from "@/modules/content/data/articles";
 
 export function ArticleCard({ article }: { article: ArticleData }) {
   return (
     <Link href={`/journal/${article.slug}`} className="group block">
       <div className="relative aspect-[16/10] overflow-hidden bg-surface">
-        <Image
+        <ImageWithSkeleton
           src={article.coverImage}
           alt={article.coverAlt}
           fill

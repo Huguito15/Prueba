@@ -1,5 +1,5 @@
-import Image from "next/image";
 import { Link } from "@/i18n/navigation";
+import { ImageWithSkeleton } from "@/components/ui/image-with-skeleton";
 import type { PortfolioProjectData } from "@/modules/content/data/portfolio";
 
 export function ProjectCard({ project }: { project: PortfolioProjectData }) {
@@ -10,7 +10,7 @@ export function ProjectCard({ project }: { project: PortfolioProjectData }) {
       data-analytics="project-card"
     >
       <div className="relative aspect-[4/5] overflow-hidden bg-surface">
-        <Image
+        <ImageWithSkeleton
           src={project.heroImage}
           alt={project.heroAlt}
           fill

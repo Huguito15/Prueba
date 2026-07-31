@@ -4,6 +4,7 @@ import { Container } from "@/components/ui/container";
 import { Breadcrumbs } from "@/components/marketing/breadcrumbs";
 import { ContactForm } from "@/components/forms/contact-form";
 import { Reveal } from "@/components/ui/reveal";
+import { OfficeLocator } from "@/components/marketing/office-locator";
 import { business } from "@/lib/business";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -77,24 +78,22 @@ export default async function ContactoPage() {
             </div>
 
             <div>
-              <h2 className="text-2xl">{t("offices")}</h2>
-              <div className="mt-4 grid grid-cols-1 gap-6 sm:grid-cols-2">
-                {business.offices.map((office) => (
-                  <div key={office.city}>
-                    <p className="font-medium">{office.city}</p>
-                    <p className="text-sm text-text-muted">{office.address}</p>
-                    <p className="text-sm text-text-muted">{office.postalCode}</p>
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            <div>
               <h2 className="text-2xl">{t("hours")}</h2>
               <p className="mt-4 text-sm text-text-muted">{business.hours.weekdays}.</p>
               <p className="text-sm text-text-muted">{business.hours.friday}.</p>
               <p className="text-sm text-text-muted">{business.hours.weekend}.</p>
               <p className="mt-2 text-sm text-text-muted">{business.hours.note}</p>
+            </div>
+          </Reveal>
+        </Container>
+      </section>
+
+      <section className="border-t border-border py-16 sm:py-24">
+        <Container>
+          <Reveal>
+            <h2 className="text-2xl">{t("offices")}</h2>
+            <div className="mt-6">
+              <OfficeLocator />
             </div>
           </Reveal>
         </Container>

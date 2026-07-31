@@ -1,9 +1,9 @@
-import Image from "next/image";
 import type { Metadata } from "next";
 import { Container } from "@/components/ui/container";
 import { Breadcrumbs } from "@/components/marketing/breadcrumbs";
 import { Link } from "@/i18n/navigation";
 import { Reveal } from "@/components/ui/reveal";
+import { ImageWithSkeleton } from "@/components/ui/image-with-skeleton";
 import { services } from "@/modules/content/data/services";
 
 export const metadata: Metadata = {
@@ -37,7 +37,7 @@ export default function ServiciosPage() {
                 }`}
               >
                 <div className="relative aspect-[4/3] overflow-hidden">
-                  <Image
+                  <ImageWithSkeleton
                     src={service.heroImage}
                     alt={service.name}
                     fill

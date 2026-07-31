@@ -10,6 +10,7 @@ import { Header } from "@/components/layout/header";
 import { Footer } from "@/components/layout/footer";
 import { CookieConsentBanner } from "@/components/layout/cookie-consent";
 import { Preloader } from "@/components/layout/preloader";
+import { WhatsAppFab } from "@/components/layout/whatsapp-fab";
 import "../globals.css";
 
 const serif = Cormorant_Garamond({
@@ -119,6 +120,7 @@ export default async function LocaleLayout({
             <main id="main-content">{children}</main>
             <Footer />
             <CookieConsentBanner />
+            <WhatsAppFab />
           </Providers>
         </NextIntlClientProvider>
       </body>

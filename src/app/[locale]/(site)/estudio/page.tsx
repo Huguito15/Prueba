@@ -1,10 +1,10 @@
-import Image from "next/image";
 import type { Metadata } from "next";
 import { Container } from "@/components/ui/container";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { Breadcrumbs } from "@/components/marketing/breadcrumbs";
 import { Button } from "@/components/ui/button";
 import { Reveal } from "@/components/ui/reveal";
+import { ImageWithSkeleton } from "@/components/ui/image-with-skeleton";
 import { business, team, values, differentiators } from "@/lib/business";
 
 export const metadata: Metadata = {
@@ -83,7 +83,7 @@ export default function EstudioPage() {
             {team.map((member) => (
               <div key={member.slug}>
                 <div className="relative aspect-[3/4] overflow-hidden bg-background">
-                  <Image
+                  <ImageWithSkeleton
                     src={member.photo}
                     alt={`Retrato de ${member.name}, ${member.role}`}
                     fill

@@ -6,9 +6,10 @@ import { SectionHeading } from "@/components/ui/section-heading";
 import { Button } from "@/components/ui/button";
 import { Link } from "@/i18n/navigation";
 import { Reveal } from "@/components/ui/reveal";
+import { ImageWithSkeleton } from "@/components/ui/image-with-skeleton";
 import { ProjectCard } from "@/components/marketing/project-card";
 import { ArticleCard } from "@/components/marketing/article-card";
-import { TestimonialCard } from "@/components/marketing/testimonial-card";
+import { TestimonialsCarousel } from "@/components/marketing/testimonials-carousel";
 import { getFeaturedPortfolioProjects, getPortfolioProjectBySlug } from "@/modules/content/data/portfolio";
 import { services } from "@/modules/content/data/services";
 import { articles } from "@/modules/content/data/articles";
@@ -175,7 +176,7 @@ export default async function HomePage() {
       <section className="bg-surface py-20 sm:py-28">
         <Container className="grid grid-cols-1 items-center gap-12 lg:grid-cols-2">
           <Reveal className="relative aspect-[4/5] overflow-hidden">
-            <Image
+            <ImageWithSkeleton
               src={caseStudy.heroImage}
               alt={caseStudy.heroAlt}
               fill
@@ -216,10 +217,8 @@ export default async function HomePage() {
           <Reveal>
             <SectionHeading eyebrow={t("testimonialsEyebrow")} title={t("testimonialsTitle")} align="center" className="mx-auto" />
           </Reveal>
-          <Reveal delay={0.1} className="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {testimonials.slice(0, 3).map((tItem) => (
-              <TestimonialCard key={tItem.authorName} testimonial={tItem} />
-            ))}
+          <Reveal delay={0.1} className="mt-12">
+            <TestimonialsCarousel testimonials={testimonials} />
           </Reveal>
         </Container>
       </section>

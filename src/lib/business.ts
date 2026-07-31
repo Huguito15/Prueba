@@ -15,11 +15,13 @@ export const business = {
       city: "Barcelona",
       address: "Passeig de Gràcia, 88, 3.º 2.ª",
       postalCode: "08008",
+      mapQuery: "Passeig de Gràcia, 88, 08008 Barcelona",
     },
     {
       city: "Madrid",
       address: "Calle de Velázquez, 34, 2.º",
       postalCode: "28001",
+      mapQuery: "Calle de Velázquez, 34, 28001 Madrid",
     },
   ],
   workZones: [
@@ -38,6 +40,14 @@ export const business = {
     friday: "Viernes: 09:00–15:00",
     weekend: "Sábado y domingo: cerrado",
     note: "Visitas al estudio únicamente con cita previa.",
+    timeZone: "Europe/Madrid",
+    schedule: [
+      { day: 1, open: "09:00", close: "18:30" },
+      { day: 2, open: "09:00", close: "18:30" },
+      { day: 3, open: "09:00", close: "18:30" },
+      { day: 4, open: "09:00", close: "18:30" },
+      { day: 5, open: "09:00", close: "15:00" },
+    ],
   },
   social: {
     instagram: "https://www.instagram.com/",

@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { Container } from "@/components/ui/container";
 import { Breadcrumbs } from "@/components/marketing/breadcrumbs";
 import { Button } from "@/components/ui/button";
+import { ImageWithSkeleton } from "@/components/ui/image-with-skeleton";
 import { Link } from "@/i18n/navigation";
 import { ViewTracker } from "@/components/marketing/view-tracker";
 import {
@@ -120,7 +121,7 @@ export default async function ProjectDetailPage({
             <div className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2">
               {project.images.map((image) => (
                 <div key={image.url} className="relative aspect-[4/3] overflow-hidden">
-                  <Image
+                  <ImageWithSkeleton
                     src={image.url}
                     alt={image.alt}
                     fill
